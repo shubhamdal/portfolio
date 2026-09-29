@@ -24,7 +24,7 @@ export default function BeyondCodePage() {
             href="/"
             className="text-base font-bold tracking-tight text-gray-900 hover:text-[#007a7a] transition-colors"
           >
-            <span>Shubham</span>
+            <span>shubhamchawla</span>
             <span className="text-[#007a7a]">.dev</span>
           </Link>
         </div>

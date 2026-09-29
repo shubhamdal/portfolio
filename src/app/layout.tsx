@@ -32,7 +32,7 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Shubham Chawla" }],
   openGraph: {
-    title: "Shubham Chawla | AI & Data Engineer, Google",
+    title: "Shubham cChawla | AI & Data Engineer, Google",
     description:
       "Specializing in Big Data lakehouses, distributed streaming, and autonomous multi-agent LLM systems at Google.",
     url: "https://shubhamchawla.dev",
