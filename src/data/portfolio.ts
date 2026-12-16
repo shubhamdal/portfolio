@@ -1,7 +1,9 @@
 export interface SystemProject {
   id: string;
   title: string;
+  subtitle?: string;
   category: "agentic-ai" | "data-engineering" | "mcp-tooling";
+  featured?: boolean;
   summary: string;
   description: string;
   architectureFlow?: string[];
@@ -111,6 +113,47 @@ export const portfolioData = {
   ],
 
   featuredSystems: [
+    {
+      id: "agent-shubham",
+      title: "AgentShubham",
+      subtitle: "State-of-the-Art Personal AI Agent & Autonomous Operating System",
+      category: "agentic-ai",
+      featured: true,
+      status: "Production",
+      summary:
+        "An autonomous, memory-native personal AI agent engineered to reason, plan, and execute end-to-end across personal knowledge, engineering workflows, finance, and daily operations through a unified multi-agent & MCP runtime.",
+      description:
+        "Architected AgentShubham as a state-of-the-art personal AI agent that goes far beyond stateless chat. Built on a hierarchical supervisor-specialist architecture with persistent semantic and episodic memory, modular Model Context Protocol (MCP) tool servers, proactive scheduled workflows, human-in-the-loop safety guardrails, and end-to-end OpenTelemetry trace observability.",
+      architectureFlow: [
+        "Multi-Channel Intent Intake (Chat, Voice, Webhooks & Scheduled Triggers)",
+        "Hybrid Memory Recall (Active Session Context + Persistent Semantic & Episodic Memory Bank)",
+        "Supervisor Reasoning & Dynamic Task Planning (Google ADK / Gemini)",
+        "Specialist Sub-Agent Delegation & Parallel MCP Tool Execution (Workspace, GitHub, Finance, Health)",
+        "Policy Guardrails & Human-in-the-Loop Approval Gate for External Write Actions",
+        "Grounded Response Synthesis, Memory Consolidation & OpenTelemetry Trace Logging"
+      ],
+      metrics: [
+        { label: "Orchestration", value: "Multi-Agent" },
+        { label: "Memory Layer", value: "Long-Term" },
+        { label: "Tool Ecosystem", value: "MCP Native" }
+      ],
+      stack: [
+        "Google ADK",
+        "Gemini",
+        "Model Context Protocol (MCP)",
+        "Memory Bank",
+        "LangGraph",
+        "FastAPI",
+        "Cloud Run",
+        "OpenTelemetry"
+      ],
+      highlights: [
+        "Persistent Dual-Layer Memory: Combines rolling session state with long-term semantic and episodic memory consolidation so preferences, goals, and past decisions compound over time.",
+        "Hierarchical Multi-Agent Orchestration: Delegates complex goals across specialized sub-agents for deep research, coding, portfolio analytics, and daily productivity with parallel fan-out.",
+        "MCP-Native Tool Ecosystem: Connects securely to calendars, email, GitHub, databases, and personal trackers through modular Model Context Protocol (MCP) servers.",
+        "Safe Autonomy & Full Observability: Enforces human-in-the-loop approval gates on high-impact actions while tracing every reasoning step, tool call, and latency span in OpenTelemetry."
+      ]
+    },
     {
       id: "equity-portfolio-analyzer",
       title: "Equity Portfolio Analyzer Agent (Google ADK)",
@@ -519,7 +562,7 @@ export const portfolioData = {
   terminalCommands: {
     help: "Available commands: whoami, systems, skills, exp, contact, metrics, clear",
     whoami: "Shubham Chawla — Data Engineer & Agentic AI Developer @ Google (Hyderabad). Specialized in Lakehouses, GraphRAG, and MCP tooling.",
-    systems: "Key Systems: 1) GraphRAG with Spanner/BQ Graph  2) Database MCP Servers  3) BigQuery CDC Lakehouse  4) Agent Observability Framework",
+    systems: "Key Systems: 1) AgentShubham (Personal AI Agent)  2) Equity Analyzer (ADK)  3) Database MCP Servers  4) BigQuery CDC Lakehouse  5) Agent Observability",
     skills: "Core: BigQuery, Cloud Spanner, PySpark, LangGraph, Model Context Protocol (MCP), OpenTelemetry, FastAPI, Cloud Run",
     exp: "Google (Present) — Engineering distributed data systems & autonomous agentic workflows.",
     metrics: "Multi-TB+ scalable data pipelines | Production-ready Agentic AI platforms | 100% MCP tool validation | OpenTelemetry full-trace coverage",
