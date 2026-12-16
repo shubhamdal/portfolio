@@ -2,140 +2,134 @@
 
 import Image from "next/image";
 import { portfolioData } from "@/data/portfolio";
-import { Database, Brain, Cloud, Award, ExternalLink } from "lucide-react";
+import { ExternalLink } from "lucide-react";
+import Reveal from "@/components/Reveal";
 
 export default function SkillsMatrix() {
-  const categoryIcons = [
-    <Database key="db" className="w-5 h-5 text-[#007a7a]" />,
-    <Brain key="ai" className="w-5 h-5 text-[#007a7a]" />,
-    <Cloud key="cloud" className="w-5 h-5 text-[#007a7a]" />
-  ];
-
   return (
-    <section id="skills" className="py-20 border-t border-gray-200/80">
-      <div className="max-w-5xl mx-auto px-4 sm:px-8">
-        {/* Section Header */}
-        <div className="text-center mb-12">
-          <h2 className="section-heading text-2xl sm:text-3xl">Skills &amp; Technologies</h2>
-          <p className="text-gray-600 text-sm sm:text-base mt-4 max-w-lg mx-auto">
-            Core competencies across enterprise data pipelines, agentic workflows, and Google Cloud platforms.
-          </p>
-        </div>
+    <section id="skills" className="py-24 border-t border-[#121314]/10">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8">
+        <Reveal>
+          {/* Chapter Header */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 mb-14 items-end">
+            <div className="lg:col-span-6">
+              <p className="editorial-kicker">05 / Capabilities</p>
+              <h2 className="font-display text-4xl sm:text-5xl text-[#121314] leading-[1.02] mt-2">
+                Technical stack &amp;{" "}
+                <span className="italic text-[#0F5C52]">verified credentials.</span>
+              </h2>
+            </div>
+            <div className="lg:col-span-6 lg:text-right">
+              <p className="text-sm sm:text-base text-[#57534E] max-w-md lg:ml-auto leading-relaxed">
+                Core engineering pillars across distributed lakehouses, multi-agent systems, and
+                Google Cloud infrastructure.
+              </p>
+            </div>
+          </div>
+        </Reveal>
 
-        {/* 3 Columns for Core Skill Pillars */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {portfolioData.skills.map((cat, idx) => (
-            <div
-              key={cat.title}
-              className="bg-white rounded-xl border border-gray-200 p-6 flex flex-col justify-between shadow-xs hover:border-[#007a7a]/40 hover:shadow-sm transition-all"
-            >
-              <div>
-                {/* Header */}
-                <div className="flex items-center gap-3 mb-3">
-                  <div className="p-2.5 rounded-lg bg-gray-50 border border-gray-100">
-                    {categoryIcons[idx % categoryIcons.length]}
-                  </div>
-                  <div>
-                    <h3 className="text-base font-bold text-gray-900 leading-snug">
-                      {cat.title}
-                    </h3>
-                  </div>
+        {/* 3-Column Typographic Capabilities Matrix (Clean Hairline Rows, No Over-Nested Cards) */}
+        <Reveal delayMs={60}>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10">
+            {portfolioData.skills.map((cat, idx) => (
+              <div key={cat.title} className="atelier-card rounded-2xl p-6 sm:p-7 flex flex-col">
+                <div className="pb-5 mb-4 border-b border-[#121314]/10">
+                  <span className="font-mono text-[11px] text-[#B85D3B] tracking-[0.14em] uppercase">
+                    Pillar 0{idx + 1}
+                  </span>
+                  <h3 className="font-display text-2xl sm:text-[1.7rem] text-[#121314] leading-tight mt-1.5">
+                    {cat.title}
+                  </h3>
+                  <p className="text-xs text-[#57534E] leading-relaxed mt-2">
+                    {cat.description}
+                  </p>
                 </div>
 
-                <p className="text-xs text-gray-500 mb-5 leading-relaxed">
-                  {cat.description}
-                </p>
-
-                {/* Skills Badges */}
-                <div className="space-y-2">
+                <ul className="divide-y divide-[#121314]/8">
                   {cat.skills.map((skill) => (
-                    <div
+                    <li
                       key={skill.name}
-                      className="px-3 py-2 rounded-lg bg-gray-50 border border-gray-100 flex items-center justify-between text-xs hover:bg-gray-100/70 transition-colors"
+                      className="py-2.5 flex items-center justify-between gap-2 text-xs sm:text-[13px]"
                     >
-                      <span className="text-gray-800 font-medium flex items-center gap-2">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#007a7a]"></span>
-                        {skill.name}
-                      </span>
+                      <span className="text-[#121314] font-medium">{skill.name}</span>
                       {skill.level && (
                         <span
-                          className={`text-[10px] font-mono ${
+                          className={`font-mono text-[10px] uppercase tracking-wider shrink-0 ${
                             skill.level === "Expert"
-                              ? "text-[#007a7a] font-semibold bg-[#007a7a]/10 px-1.5 py-0.5 rounded border border-[#007a7a]/20"
-                              : "text-gray-500"
+                              ? "text-[#0F5C52] font-semibold"
+                              : skill.level === "Advanced"
+                              ? "text-[#4A4742]"
+                              : "text-[#78736A]"
                           }`}
                         >
                           {skill.level}
                         </span>
                       )}
-                    </div>
+                    </li>
                   ))}
-                </div>
+                </ul>
               </div>
-            </div>
-          ))}
-        </div>
-
-        {/* Professional Certifications Sub-section */}
-        <div className="mt-16 pt-12 border-t border-gray-200/80">
-          <div className="mb-8">
-            <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#007a7a] uppercase tracking-wider mb-2">
-              <Award className="w-4 h-4" />
-              <span>Verified Credentials</span>
-            </div>
-            <h3 className="text-xl sm:text-2xl font-bold text-gray-900 tracking-tight">
-              Professional Certifications
-            </h3>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {portfolioData.certifications.map((cert) => (
-              <a
-                key={cert.name}
-                href={cert.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group bg-white rounded-2xl border border-gray-200 p-5 flex flex-col justify-between shadow-xs hover:border-[#007a7a]/50 hover:shadow-md hover:-translate-y-0.5 transition-all duration-300"
-              >
-                <div className="flex flex-col items-center text-center">
-                  {/* Credly Badge Image (Icon only, no enclosing box, 50% larger) */}
-                  <div className="w-40 h-40 sm:w-[168px] sm:h-[168px] relative mb-3.5 group-hover:scale-105 transition-transform duration-300 flex items-center justify-center">
-                    <Image
-                      src={cert.badgeImage}
-                      alt={cert.name}
-                      fill
-                      sizes="(max-width: 768px) 160px, 168px"
-                      className="object-contain"
-                    />
-                  </div>
-
-                  {/* Category Pill */}
-                  {cert.category && (
-                    <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-[#007a7a]/10 text-[#007a7a] border border-[#007a7a]/25 mb-2.5">
-                      {cert.category}
-                    </span>
-                  )}
-
-                  {/* Certification Name */}
-                  <h4 className="text-sm font-bold text-gray-900 group-hover:text-[#007a7a] transition-colors leading-snug mb-1">
-                    {cert.name}
-                  </h4>
-
-                  {/* Issuer */}
-                  <p className="text-xs text-gray-500 font-medium">
-                    {cert.issuer}
-                  </p>
-                </div>
-
-                {/* Verification link */}
-                <div className="pt-3.5 mt-3.5 border-t border-gray-100 flex items-center justify-center gap-1.5 text-xs font-semibold text-[#007a7a] group-hover:underline">
-                  <span>Verify on Credly</span>
-                  <ExternalLink className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                </div>
-              </a>
             ))}
           </div>
-        </div>
+        </Reveal>
+
+        {/* Verified Credentials Gallery */}
+        <Reveal delayMs={110}>
+          <div className="mt-20 pt-14 border-t border-[#121314]/10">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+              <div>
+                <p className="editorial-kicker">Verified Credentials</p>
+                <h3 className="font-display text-3xl sm:text-4xl text-[#121314] mt-1.5">
+                  Professional Certifications
+                </h3>
+              </div>
+              <span className="font-mono text-xs text-[#78736A]">
+                {portfolioData.certifications.length} Active Badges · Verified on Credly
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              {portfolioData.certifications.map((cert) => (
+                <a
+                  key={cert.name}
+                  href={cert.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="atelier-card group rounded-2xl p-5 flex flex-col justify-between hover:-translate-y-1"
+                >
+                  <div className="flex flex-col items-center text-center">
+                    <div className="w-36 h-36 sm:w-40 sm:h-40 relative mb-4 group-hover:scale-105 transition-transform duration-300 flex items-center justify-center">
+                      <Image
+                        src={cert.badgeImage}
+                        alt={cert.name}
+                        fill
+                        sizes="(max-width: 768px) 144px, 160px"
+                        className="object-contain"
+                      />
+                    </div>
+
+                    {cert.category && (
+                      <span className="font-mono text-[10px] uppercase tracking-wider text-[#0F5C52] mb-2">
+                        {cert.category}
+                      </span>
+                    )}
+
+                    <h4 className="text-sm font-bold text-[#121314] group-hover:text-[#0F5C52] transition-colors leading-snug mb-1">
+                      {cert.name}
+                    </h4>
+
+                    <p className="text-xs text-[#78736A]">{cert.issuer}</p>
+                  </div>
+
+                  <div className="pt-3.5 mt-4 border-t border-[#121314]/8 flex items-center justify-center gap-1.5 font-mono text-[11px] font-medium text-[#0F5C52]">
+                    <span>Verify on Credly</span>
+                    <ExternalLink className="w-3 h-3 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                  </div>
+                </a>
+              ))}
+            </div>
+          </div>
+        </Reveal>
       </div>
     </section>
   );

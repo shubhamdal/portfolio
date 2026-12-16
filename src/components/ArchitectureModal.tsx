@@ -1,7 +1,9 @@
 "use client";
 
-import { X, Network, CheckCircle2, Activity } from "lucide-react";
+import { useEffect } from "react";
+import { X, Network, CheckCircle2, Activity, ArrowUpRight } from "lucide-react";
 import { SystemProject } from "@/data/portfolio";
+import { GithubIcon } from "@/components/Icons";
 
 interface ArchitectureModalProps {
   project: SystemProject | null;
@@ -9,66 +11,85 @@ interface ArchitectureModalProps {
 }
 
 export default function ArchitectureModal({ project, onClose }: ArchitectureModalProps) {
+  useEffect(() => {
+    if (!project) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [project, onClose]);
+
   if (!project) return null;
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-xs animate-in fade-in duration-200"
+      className="fixed inset-0 z-[70] flex items-center justify-center p-4 sm:p-6 bg-[#111315]/65 backdrop-blur-sm"
       onClick={onClose}
+      role="dialog"
+      aria-modal="true"
+      aria-label={`Architecture blueprint for ${project.title}`}
     >
       <div
-        className="relative w-full max-w-2xl bg-white border border-gray-200 rounded-xl shadow-2xl overflow-hidden font-sans text-gray-800 flex flex-col max-h-[90vh]"
+        className="relative w-full max-w-2xl bg-[#FCFBF8] border border-[#121314]/15 rounded-2xl shadow-2xl overflow-hidden text-[#121314] flex flex-col max-h-[88vh]"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Modal Header */}
-        <div className="px-6 py-4 bg-gray-50 border-b border-gray-200 flex items-center justify-between">
-          <div className="flex items-center gap-2.5">
-            <div className="p-1.5 rounded-md bg-[#007a7a]/10 text-[#007a7a]">
+        {/* Header */}
+        <div className="px-6 py-5 bg-[#F5F2EB] border-b border-[#121314]/10 flex items-start justify-between gap-4">
+          <div className="flex items-start gap-3">
+            <div className="p-2 rounded-lg bg-[#0F5C52]/10 text-[#0F5C52] mt-0.5 shrink-0">
               <Network className="w-4 h-4" />
             </div>
             <div>
-              <span className="text-[11px] font-mono text-[#007a7a] font-semibold uppercase tracking-wider block">
-                Architecture Blueprint
+              <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#B85D3B] font-medium block">
+                Architecture Blueprint · {project.status}
               </span>
-              <h3 className="text-base font-bold text-gray-900 leading-snug">{project.title}</h3>
+              <h3 className="font-display text-2xl sm:text-3xl text-[#121314] leading-tight mt-0.5">
+                {project.title}
+              </h3>
             </div>
           </div>
           <button
+            type="button"
             onClick={onClose}
-            className="p-1.5 text-gray-400 hover:text-gray-700 hover:bg-gray-100 rounded-md transition-colors cursor-pointer"
+            className="p-1.5 text-[#78736A] hover:text-[#121314] hover:bg-[#121314]/5 rounded-lg transition-colors cursor-pointer"
             aria-label="Close modal"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
-        {/* Modal Body */}
+        {/* Body */}
         <div className="p-6 space-y-6 overflow-y-auto">
-          {/* Deep Overview */}
+          {/* System Rationale */}
           <div>
-            <h4 className="text-xs font-semibold uppercase tracking-wider text-gray-400 mb-2">
+            <h4 className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#78736A] mb-2">
               System Rationale
             </h4>
-            <p className="text-sm text-gray-600 leading-relaxed">{project.description}</p>
+            <p className="text-sm text-[#4A4742] leading-[1.75]">{project.description}</p>
           </div>
 
-          {/* End-to-End Pipeline DAG Flow */}
+          {/* End-to-End Execution Pipeline */}
           {project.architectureFlow && project.architectureFlow.length > 0 && (
             <div>
-              <h4 className="text-xs font-semibold uppercase tracking-wider text-[#007a7a] mb-3 flex items-center gap-1.5">
+              <h4 className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#0F5C52] mb-3 flex items-center gap-1.5 font-semibold">
                 <Activity className="w-3.5 h-3.5" />
                 Pipeline Execution Flow
               </h4>
-              <div className="space-y-2 p-4 rounded-lg bg-gray-50 border border-gray-200 text-xs font-mono">
+              <div className="p-4 sm:p-5 rounded-xl bg-[#F5F2EB] border border-[#121314]/10 text-xs font-mono space-y-1.5">
                 {project.architectureFlow.map((step, idx) => (
                   <div key={idx} className="flex items-start gap-3">
-                    <span className="flex-shrink-0 w-6 h-6 rounded-full bg-[#007a7a]/10 text-[#007a7a] flex items-center justify-center text-[11px] font-bold">
-                      {idx + 1}
+                    <span className="flex-shrink-0 w-6 h-6 rounded-full bg-[#121314] text-[#F5F2EB] flex items-center justify-center text-[10px] font-semibold">
+                      0{idx + 1}
                     </span>
-                    <div className="pt-0.5 text-gray-700 font-medium">
+                    <div className="pt-1 text-[#292724] font-medium leading-snug">
                       {step}
                       {idx < project.architectureFlow!.length - 1 && (
-                        <div className="w-0.5 h-3 bg-gray-300 my-1 ml-2.5"></div>
+                        <div className="w-px h-3 bg-[#121314]/20 my-1.5 ml-2.5" />
                       )}
                     </div>
                   </div>
@@ -77,12 +98,12 @@ export default function ArchitectureModal({ project, onClose }: ArchitectureModa
             </div>
           )}
 
-          {/* Engineering Highlights */}
+          {/* Technical Highlights */}
           <div>
-            <h4 className="text-xs font-semibold uppercase tracking-wider text-gray-400 mb-2.5">
+            <h4 className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#78736A] mb-2.5">
               Technical Highlights
             </h4>
-            <ul className="space-y-2">
+            <ul className="space-y-2.5">
               {project.highlights.map((highlight, idx) => {
                 const colonIndex = highlight.indexOf(":");
                 const hasLead = colonIndex > 0 && colonIndex < 45;
@@ -90,10 +111,10 @@ export default function ArchitectureModal({ project, onClose }: ArchitectureModa
                 const rest = hasLead ? highlight.slice(colonIndex + 1).trim() : highlight;
 
                 return (
-                  <li key={idx} className="flex items-start gap-2.5 text-xs text-gray-700 leading-relaxed">
-                    <CheckCircle2 className="w-4 h-4 text-[#007a7a] flex-shrink-0 mt-0.5" />
+                  <li key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm text-[#4A4742] leading-relaxed">
+                    <CheckCircle2 className="w-4 h-4 text-[#0F5C52] flex-shrink-0 mt-0.5" />
                     <span>
-                      {lead && <strong className="text-gray-900 font-semibold">{lead}: </strong>}
+                      {lead && <strong className="text-[#121314] font-semibold">{lead}: </strong>}
                       {rest}
                     </span>
                   </li>
@@ -102,31 +123,26 @@ export default function ArchitectureModal({ project, onClose }: ArchitectureModa
             </ul>
           </div>
 
-          {/* Key Metrics */}
-          <div>
-            <h4 className="text-xs font-semibold uppercase tracking-wider text-gray-400 mb-2.5">
-              Key Metrics
-            </h4>
-            <div className="grid grid-cols-3 gap-3">
-              {project.metrics.map((m, idx) => (
-                <div key={idx} className="p-3 rounded-lg bg-gray-50 border border-gray-200 text-center font-mono">
-                  <div className="text-sm font-bold text-[#007a7a]">{m.value}</div>
-                  <div className="text-[10px] text-gray-500 mt-0.5">{m.label}</div>
-                </div>
-              ))}
-            </div>
+          {/* Metrics Strip */}
+          <div className="grid grid-cols-3 divide-x divide-[#121314]/10 py-3.5 rounded-xl bg-[#F5F2EB] border border-[#121314]/10 text-center font-mono">
+            {project.metrics.map((m, idx) => (
+              <div key={idx} className="px-2">
+                <div className="text-xs sm:text-sm font-bold text-[#0F5C52]">{m.value}</div>
+                <div className="text-[10px] text-[#78736A] mt-0.5">{m.label}</div>
+              </div>
+            ))}
           </div>
 
-          {/* Tech Stack Badges */}
+          {/* Technologies */}
           <div>
-            <h4 className="text-xs font-semibold uppercase tracking-wider text-gray-400 mb-2">
+            <h4 className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#78736A] mb-2">
               Technologies Used
             </h4>
             <div className="flex flex-wrap gap-1.5">
               {project.stack.map((tech) => (
                 <span
                   key={tech}
-                  className="px-2.5 py-1 rounded bg-gray-100 border border-gray-200 text-[11px] font-mono text-gray-700"
+                  className="px-2.5 py-1 rounded bg-[#F5F2EB] border border-[#121314]/10 text-[11px] font-mono text-[#292724]"
                 >
                   {tech}
                 </span>
@@ -135,12 +151,26 @@ export default function ArchitectureModal({ project, onClose }: ArchitectureModa
           </div>
         </div>
 
-        {/* Modal Footer */}
-        <div className="px-6 py-3.5 bg-gray-50 border-t border-gray-200 flex items-center justify-between text-xs">
-          <span className="text-gray-500 font-mono">Status: {project.status}</span>
+        {/* Footer */}
+        <div className="px-6 py-4 bg-[#F5F2EB] border-t border-[#121314]/10 flex items-center justify-between text-xs">
+          {project.github ? (
+            <a
+              href={project.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 font-medium text-[#0F5C52] hover:text-[#121314] transition-colors"
+            >
+              <GithubIcon className="w-3.5 h-3.5" />
+              <span>View Repository</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </a>
+          ) : (
+            <span className="font-mono text-[#78736A]">Private Production System</span>
+          )}
           <button
+            type="button"
             onClick={onClose}
-            className="px-4 py-1.5 rounded-md bg-gray-900 hover:bg-gray-800 text-white transition-colors cursor-pointer font-medium"
+            className="px-4 py-1.5 rounded-lg bg-[#121314] hover:bg-[#0F5C52] text-[#F5F2EB] transition-colors cursor-pointer font-medium"
           >
             Close
           </button>

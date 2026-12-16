@@ -1,26 +1,35 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Instrument_Serif, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
+import CommandPalette from "@/components/CommandPalette";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const instrumentSerif = Instrument_Serif({
+  variable: "--font-instrument-serif",
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+});
+
+const plusJakartaSans = Plus_Jakarta_Sans({
+  variable: "--font-plus-jakarta",
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-jetbrains-mono",
   subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
-  title: "Shubham Chawla | AI & Data Engineer, Google",
+  title: "Shubham Chawla — AI & Data Engineer at Google",
   description:
-    "Portfolio of Shubham Chawla — AI & Data Engineer at Google. Specializing in Lakehouses, BigQuery, Cloud Spanner Graph, and Model Context Protocol (MCP) ecosystems.",
+    "Editorial engineering portfolio of Shubham Chawla — AI & Data Engineer at Google. Architecting multi-TB lakehouses, AgentShubham, GraphRAG engines, and Model Context Protocol (MCP) systems.",
   keywords: [
     "Shubham Chawla",
+    "AgentShubham",
+    "AI Engineer",
     "Data Engineer",
     "Agentic AI",
-    "LLM Developer",
     "Google",
     "BigQuery",
     "Cloud Spanner",
@@ -28,15 +37,16 @@ export const metadata: Metadata = {
     "Model Context Protocol",
     "MCP",
     "GraphRAG",
-    "LangGraph"
+    "Google ADK",
+    "LangGraph",
   ],
   authors: [{ name: "Shubham Chawla" }],
   openGraph: {
-    title: "Shubham cChawla | AI & Data Engineer, Google",
+    title: "Shubham Chawla — AI & Data Engineer at Google",
     description:
-      "Specializing in Big Data lakehouses, distributed streaming, and autonomous multi-agent LLM systems at Google.",
+      "Architecting distributed data lakehouses, AgentShubham, and production multi-agent AI systems at Google.",
     url: "https://shubhamchawla.dev",
-    siteName: "Shubham Chawla Portfolio",
+    siteName: "Shubham Chawla",
     locale: "en_US",
     type: "website",
   },
@@ -45,9 +55,7 @@ export const metadata: Metadata = {
       { url: "/icon.png", sizes: "192x192", type: "image/png" },
       { url: "/favicon.ico" },
     ],
-    apple: [
-      { url: "/apple-icon.png", sizes: "180x180", type: "image/png" },
-    ],
+    apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
   },
 };
 
@@ -59,10 +67,11 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${instrumentSerif.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[#f9fafb] text-[#1f2937] selection:bg-[#007a7a] selection:text-white">
+      <body className="min-h-full flex flex-col bg-[#F5F2EB] text-[#121314] selection:bg-[#0F5C52] selection:text-[#F5F2EB]">
         {children}
+        <CommandPalette />
       </body>
     </html>
   );
