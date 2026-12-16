@@ -525,6 +525,17 @@ export const portfolioData = {
 
   articles: [
     {
+      id: "fitbit-health-dashboard-google-health-api",
+      title: "Tired of Squinting at Your Fitbit Data on a Tiny Phone Screen?",
+      description:
+        "How I built a zero-dependency, self-hosted Fitbit health analytics dashboard powered by Google Health API v4, Python's standard library, interactive SVG charts, and one-command deployment to Google Cloud Run.",
+      date: "2026",
+      readTime: "6 min read",
+      publication: "Medium",
+      tags: ["Google Health API", "Fitbit", "Google Cloud Run", "Python"],
+      url: "https://medium.com/@shubu_google/tired-of-squinting-at-your-fitbit-data-on-a-tiny-phone-screen-4ba15f41f27d"
+    },
+    {
       id: "mastering-observability-google-adk",
       title: "Mastering Observability in Google ADK: Implementing OpenTelemetry for GCP Metrics, Traces, and Logs",
       description: "A comprehensive guide to capturing distributed spans, metrics, and agent reasoning traces in Google Agent Development Kit (ADK) using OpenTelemetry and Cloud Trace.",

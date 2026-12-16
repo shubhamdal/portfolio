@@ -9,17 +9,17 @@ export default function ArticlesSection() {
 
   return (
     <section id="articles" className="py-20 border-t border-gray-200/80">
-      <div className="max-w-5xl mx-auto px-4 sm:px-8">
+      <div className="max-w-6xl mx-auto px-4 sm:px-8">
         {/* Section Header */}
         <div className="text-center mb-12">
           <h2 className="section-heading text-2xl sm:text-3xl">Articles &amp; Writing</h2>
-          <p className="text-gray-600 text-sm sm:text-base mt-4 max-w-lg mx-auto">
-            Deep dives published in <strong className="text-gray-900 font-semibold">Google Cloud</strong> on Medium covering Agentic AI, OpenTelemetry observability, and cloud data migrations.
+          <p className="text-gray-600 text-sm sm:text-base mt-4 max-w-xl mx-auto">
+            Technical deep dives on <strong className="text-gray-900 font-semibold">Medium</strong> covering Agentic AI, OpenTelemetry observability, cloud data migrations, and Google Cloud builds.
           </p>
         </div>
 
-        {/* Articles Grid (2 columns for 2 articles) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+        {/* Articles Grid (3 columns on desktop) */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
           {articles.map((article) => (
             <article
               key={article.id}
