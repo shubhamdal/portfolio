@@ -1,168 +1,123 @@
 "use client";
 
-import Link from "next/link";
 import { portfolioData } from "@/data/portfolio";
-import { MediumIcon, StravaIcon, CricketIcon, ChessComIcon } from "@/components/Icons";
-import { ArrowUpRight, Globe } from "lucide-react";
+import { MediumIcon } from "@/components/Icons";
+import { ArrowUpRight } from "lucide-react";
 import Reveal from "@/components/Reveal";
 
 export default function ArticlesSection() {
   const articles = portfolioData.articles || [];
-  const leadArticle = articles[0];
-  const companionArticles = articles.slice(1);
 
   return (
-    <section id="writing" className="py-24 sm:py-32">
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 space-y-20">
-        {/* Part 1: Broadsheet Writing Layout (Lead Feature + Reading List) */}
+    <section id="articles" className="py-24 border-t border-[#121314]/10">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8">
         <Reveal>
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-10 border-b border-[#0D0D0F]/12">
-            <div>
-              <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#E8491D] font-medium">
-                Field Notes &amp; Writing
-              </span>
-              <h2 className="font-display font-bold text-4xl sm:text-5xl text-[#0D0D0F] leading-[0.98] mt-2">
-                Published on Medium.
+          {/* Chapter Header */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 mb-12 items-end">
+            <div className="lg:col-span-6">
+              <p className="editorial-kicker">04 / Writing</p>
+              <h2 className="font-display text-4xl sm:text-5xl text-[#121314] leading-[1.02] mt-2">
+                Notes from the{" "}
+                <span className="italic text-[#0F5C52]">engineering field.</span>
               </h2>
             </div>
-
-            <a
-              href={portfolioData.personal.medium || "https://medium.com/@shubu_google"}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#0D0D0F] hover:text-[#E8491D] transition-colors"
-            >
-              <MediumIcon className="w-4 h-4" />
-              <span>All posts on @shubu_google</span>
-              <ArrowUpRight className="w-4 h-4" />
-            </a>
+            <div className="lg:col-span-6 lg:text-right">
+              <p className="text-sm sm:text-base text-[#57534E] max-w-md lg:ml-auto leading-relaxed">
+                Technical deep dives on Medium covering Agentic AI, OpenTelemetry observability,
+                serverless BigQuery migrations, and personal Google Cloud builds.
+              </p>
+            </div>
           </div>
+        </Reveal>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-10 items-stretch">
-            {/* Lead Story (7 cols) */}
-            {leadArticle && (
-              <a
-                href={leadArticle.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="lg:col-span-7 studio-surface rounded-2xl p-7 sm:p-10 flex flex-col justify-between group"
+        {/* 3-Column Magazine Spread */}
+        <Reveal delayMs={70}>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+            {articles.map((article, idx) => (
+              <article
+                key={article.id}
+                className="atelier-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between group"
               >
                 <div>
-                  <div className="flex items-center justify-between gap-3 pb-5 border-b border-[#0D0D0F]/10 font-mono text-xs">
-                    <span className="inline-flex items-center gap-2 text-[#E8491D] font-semibold uppercase tracking-wider">
-                      <span>Latest · {leadArticle.date}</span>
+                  {/* Meta Header */}
+                  <div className="flex items-center justify-between gap-2 pb-4 mb-5 border-b border-[#121314]/8 font-mono text-[11px]">
+                    <span className="text-[#0F5C52] uppercase tracking-wider font-medium">
+                      0{idx + 1} · {article.publication || "Medium"}
                     </span>
-                    <span className="text-[#71717A]">{leadArticle.readTime}</span>
+                    <span className="text-[#78736A]">
+                      {article.date} · {article.readTime}
+                    </span>
                   </div>
 
-                  <h3 className="font-display font-bold text-3xl sm:text-4xl text-[#0D0D0F] group-hover:text-[#E8491D] transition-colors leading-[1.08] mt-6">
-                    {leadArticle.title}
+                  {/* Title */}
+                  <h3 className="font-display text-[1.65rem] text-[#121314] group-hover:text-[#0F5C52] transition-colors leading-[1.15] mb-3.5">
+                    <a
+                      href={article.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-start gap-1.5"
+                    >
+                      <span>{article.title}</span>
+                      <ArrowUpRight className="w-4 h-4 shrink-0 text-[#78736A] group-hover:text-[#0F5C52] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all mt-1.5" />
+                    </a>
                   </h3>
 
-                  <p className="text-base text-[#52525B] leading-relaxed mt-4 max-w-xl">
-                    {leadArticle.description}
+                  {/* Description */}
+                  <p className="text-sm text-[#57534E] leading-[1.7] mb-6">
+                    {article.description}
                   </p>
                 </div>
 
-                <div className="pt-8 mt-8 border-t border-[#0D0D0F]/10 flex flex-wrap items-center justify-between gap-4">
-                  <div className="flex flex-wrap gap-1.5">
-                    {leadArticle.tags.map((tag) => (
+                <div>
+                  {/* Tags */}
+                  <div className="flex flex-wrap gap-1.5 pt-4 border-t border-[#121314]/8 mb-5">
+                    {article.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="px-2.5 py-1 rounded-full bg-[#F8F7F4] border border-[#0D0D0F]/10 text-[11px] font-mono text-[#3F3F46]"
+                        className="px-2 py-0.5 rounded text-[10px] font-mono bg-[#F5F2EB] text-[#57534E] border border-[#121314]/8"
                       >
                         {tag}
                       </span>
                     ))}
                   </div>
 
-                  <span className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[#0D0D0F] group-hover:text-[#E8491D] transition-colors">
-                    <span>Read story</span>
-                    <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                  </span>
-                </div>
-              </a>
-            )}
-
-            {/* Companion Articles Stack (5 cols) */}
-            <div className="lg:col-span-5 flex flex-col gap-6">
-              {companionArticles.map((article) => (
-                <a
-                  key={article.id}
-                  href={article.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex-1 studio-surface rounded-2xl p-6 flex flex-col justify-between group"
-                >
-                  <div>
-                    <div className="flex items-center justify-between gap-2 font-mono text-[11px] text-[#71717A] mb-3">
-                      <span className="text-[#00A86B] font-semibold uppercase tracking-wider">
-                        {article.publication || "Medium"}
-                      </span>
-                      <span>
-                        {article.date} · {article.readTime}
-                      </span>
-                    </div>
-
-                    <h3 className="font-display font-bold text-xl text-[#0D0D0F] group-hover:text-[#E8491D] transition-colors leading-snug">
-                      {article.title}
-                    </h3>
-
-                    <p className="text-xs sm:text-sm text-[#52525B] leading-relaxed mt-2.5">
-                      {article.description}
-                    </p>
-                  </div>
-
-                  <div className="pt-4 mt-5 border-t border-[#0D0D0F]/8 flex items-center justify-between text-xs font-mono font-semibold text-[#0D0D0F] group-hover:text-[#E8491D] transition-colors">
+                  {/* Read Action */}
+                  <a
+                    href={article.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="editorial-link text-xs font-semibold text-[#0F5C52] gap-1.5"
+                  >
+                    <MediumIcon className="w-3.5 h-3.5" />
                     <span>Read on Medium</span>
-                    <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                  </div>
-                </a>
-              ))}
-            </div>
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </a>
+                </div>
+              </article>
+            ))}
           </div>
-        </Reveal>
 
-        {/* Part 2: Playful "Offline Mode" Human Teaser Strip */}
-        <Reveal delayMs={80}>
-          <div className="rounded-2xl bg-[#EFEDE8] border border-[#0D0D0F]/10 p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-            <div className="space-y-2">
-              <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#E8491D] font-semibold">
-                Offline Mode
-              </span>
-              <h3 className="font-display font-bold text-2xl sm:text-3xl text-[#0D0D0F]">
-                When the laptop lid closes.
+          {/* Medium Profile Editorial Banner */}
+          <div className="rounded-2xl bg-[#ECE7DC]/75 border border-[#121314]/10 p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left">
+            <div>
+              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#B85D3B]">
+                Published on Medium · @shubu_google
+              </p>
+              <h3 className="font-display text-2xl sm:text-3xl text-[#121314] mt-1">
+                Explore more engineering articles &amp; tutorials
               </h3>
-              <div className="flex flex-wrap items-center gap-4 pt-1 text-xs sm:text-sm text-[#3F3F46] font-medium">
-                <span className="inline-flex items-center gap-1.5">
-                  <StravaIcon className="w-4 h-4 text-[#E8491D]" />
-                  <span>Triathlon</span>
-                </span>
-                <span className="text-[#0D0D0F]/20">/</span>
-                <span className="inline-flex items-center gap-1.5">
-                  <CricketIcon className="w-4 h-4 text-[#B83A2E]" />
-                  <span>League Cricket</span>
-                </span>
-                <span className="text-[#0D0D0F]/20">/</span>
-                <span className="inline-flex items-center gap-1.5">
-                  <ChessComIcon className="w-4 h-4 text-[#4E7A26]" />
-                  <span>Blitz Chess</span>
-                </span>
-                <span className="text-[#0D0D0F]/20">/</span>
-                <span className="inline-flex items-center gap-1.5">
-                  <Globe className="w-4 h-4 text-[#00A86B]" />
-                  <span>11 Countries</span>
-                </span>
-              </div>
             </div>
 
-            <Link
-              href="/beyond-code"
-              className="shrink-0 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#0D0D0F] hover:bg-[#E8491D] text-white text-xs sm:text-sm font-semibold transition-colors"
+            <a
+              href={portfolioData.personal.medium || "https://medium.com/@shubu_google"}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="shrink-0 inline-flex items-center gap-2 bg-[#121314] hover:bg-[#0F5C52] text-[#F5F2EB] px-5 py-2.5 rounded-lg text-xs sm:text-sm font-medium transition-colors"
             >
-              <span>Enter Beyond Code</span>
-              <ArrowUpRight className="w-4 h-4" />
-            </Link>
+              <MediumIcon className="w-4 h-4" />
+              <span>Visit Medium Profile</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </a>
           </div>
         </Reveal>
       </div>

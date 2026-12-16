@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
+import { Instrument_Serif, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import CommandPalette from "@/components/CommandPalette";
 
-const bricolage = Bricolage_Grotesque({
-  variable: "--font-bricolage",
+const instrumentSerif = Instrument_Serif({
+  variable: "--font-instrument-serif",
   subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
 });
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -19,9 +21,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Shubham Chawla — AI Systems & AgentShubham",
+  title: "Shubham Chawla — AI & Data Engineer at Google",
   description:
-    "Interactive portfolio of Shubham Chawla — AI & Data Engineer at Google, creator of AgentShubham, open Model Context Protocol servers, and cloud lakehouse architectures.",
+    "Editorial engineering portfolio of Shubham Chawla — AI & Data Engineer at Google. Architecting multi-TB lakehouses, AgentShubham, GraphRAG engines, and Model Context Protocol (MCP) systems.",
   keywords: [
     "Shubham Chawla",
     "AgentShubham",
@@ -31,16 +33,18 @@ export const metadata: Metadata = {
     "Google",
     "BigQuery",
     "Cloud Spanner",
+    "PySpark",
     "Model Context Protocol",
     "MCP",
     "GraphRAG",
     "Google ADK",
+    "LangGraph",
   ],
   authors: [{ name: "Shubham Chawla" }],
   openGraph: {
-    title: "Shubham Chawla — AI Systems & AgentShubham",
+    title: "Shubham Chawla — AI & Data Engineer at Google",
     description:
-      "Builds autonomous agents that think and data pipelines that don't blink. AI & Data Engineer at Google.",
+      "Architecting distributed data lakehouses, AgentShubham, and production multi-agent AI systems at Google.",
     url: "https://shubhamchawla.dev",
     siteName: "Shubham Chawla",
     locale: "en_US",
@@ -63,9 +67,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${bricolage.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable} h-full antialiased`}
+      className={`${instrumentSerif.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[#F8F7F4] text-[#0D0D0F] selection:bg-[#E8491D] selection:text-[#FAFAF9]">
+      <body className="min-h-full flex flex-col bg-[#F5F2EB] text-[#121314] selection:bg-[#0F5C52] selection:text-[#F5F2EB]">
         {children}
         <CommandPalette />
       </body>
