@@ -1,9 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { Mail, Copy, Check, Send, MapPin } from "lucide-react";
-import { GithubIcon, LinkedinIcon } from "@/components/Icons";
+import { Mail, Copy, Check, ArrowUpRight, MapPin, Search } from "lucide-react";
+import { GithubIcon, LinkedinIcon, MediumIcon } from "@/components/Icons";
 import { portfolioData } from "@/data/portfolio";
+import { openCommandPalette } from "@/components/CommandPalette";
+import Reveal from "@/components/Reveal";
 
 export default function ContactSection() {
   const [copied, setCopied] = useState(false);
@@ -15,95 +17,128 @@ export default function ContactSection() {
   };
 
   return (
-    <section id="contact" className="py-24 border-t border-gray-200/80">
-      <div className="max-w-3xl mx-auto px-4 sm:px-8 text-center">
-        {/* Section Header */}
-        <h2 className="section-heading text-2xl sm:text-3xl mb-4">Contact</h2>
+    <section id="contact" className="obsidian-stage py-24 sm:py-28 border-t border-[#121314]/15">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8">
+        <Reveal>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-end">
+            {/* Left Editorial Invitation */}
+            <div className="lg:col-span-7 space-y-5">
+              <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#D98A6C]">
+                06 / Contact
+              </p>
 
-        <h3 className="text-2xl sm:text-4xl font-bold text-gray-900 tracking-tight mt-4">
-          Get in touch!
-        </h3>
+              <h2 className="font-display text-5xl sm:text-6xl lg:text-[4.25rem] text-[#F5F2EB] leading-[0.96]">
+                Let&apos;s build something{" "}
+                <span className="italic text-[#58C4B0]">extraordinary.</span>
+              </h2>
 
-        <p className="text-gray-600 text-base sm:text-lg mt-3 max-w-lg mx-auto leading-relaxed">
-          Whether you want to discuss distributed data architectures, agentic AI frameworks, or potential collaborations, my inbox is always open!
-        </p>
+              <p className="text-base sm:text-lg text-[#B8B3A9] leading-relaxed max-w-xl">
+                Whether you want to talk distributed data architectures, production Agentic AI,
+                AgentShubham, or potential collaborations, my inbox is always open.
+              </p>
 
-        {/* Primary Mailto Action */}
-        <div className="mt-8">
-          <a
-            href={`mailto:${portfolioData.personal.email}`}
-            className="inline-flex items-center gap-2 bg-[#007a7a] hover:bg-[#006666] text-white px-8 py-3.5 rounded-md font-medium text-base shadow-sm hover:shadow transition-all"
-          >
-            <Mail className="w-4 h-4" />
-            <span>Say Hello</span>
-          </a>
-        </div>
+              <div className="flex flex-wrap items-center gap-3 pt-3">
+                <a
+                  href={`mailto:${portfolioData.personal.email}`}
+                  className="inline-flex items-center gap-2.5 bg-[#F5F2EB] hover:bg-[#58C4B0] text-[#111315] px-6 py-3 rounded-lg font-semibold text-sm transition-colors"
+                >
+                  <Mail className="w-4 h-4" />
+                  <span>Send an Email</span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </a>
 
-        {/* Email Copy Card & Socials */}
-        <div className="mt-12 p-6 sm:p-8 rounded-2xl bg-white border border-gray-200 shadow-xs max-w-lg mx-auto space-y-5">
-          {/* Email Copy Row */}
-          <div className="p-3.5 rounded-xl bg-gray-50 border border-gray-200 flex flex-col sm:flex-row items-center justify-between gap-3">
-            <span className="text-xs sm:text-sm font-mono text-gray-700 font-medium">
-              {portfolioData.personal.email}
-            </span>
-
-            <button
-              onClick={copyEmail}
-              className="w-full sm:w-auto px-3.5 py-1.5 rounded-lg bg-white hover:bg-gray-100 text-xs font-medium text-gray-700 border border-gray-200 transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs"
-            >
-              {copied ? (
-                <>
-                  <Check className="w-3.5 h-3.5 text-[#007a7a]" />
-                  <span className="text-[#007a7a]">Copied!</span>
-                </>
-              ) : (
-                <>
-                  <Copy className="w-3.5 h-3.5 text-gray-500" />
-                  <span>Copy</span>
-                </>
-              )}
-            </button>
-          </div>
-
-          {/* Social Channels */}
-          <div className="grid grid-cols-2 gap-3 pt-1">
-            <a
-              href={portfolioData.personal.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-3.5 rounded-xl bg-gray-50 border border-gray-200 hover:border-[#007a7a]/40 hover:bg-white transition-all flex items-center justify-between group"
-            >
-              <div className="flex items-center gap-2.5">
-                <LinkedinIcon className="w-4 h-4 text-[#007a7a]" />
-                <span className="text-xs font-semibold text-gray-800 group-hover:text-[#007a7a]">
-                  LinkedIn
-                </span>
+                <button
+                  type="button"
+                  onClick={copyEmail}
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-lg border border-[#F5F2EB]/20 hover:border-[#F5F2EB]/45 text-[#F5F2EB] text-sm font-mono transition-colors cursor-pointer"
+                >
+                  {copied ? (
+                    <>
+                      <Check className="w-4 h-4 text-[#58C4B0]" />
+                      <span className="text-[#58C4B0]">Copied!</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="w-4 h-4 text-[#9A958C]" />
+                      <span>{portfolioData.personal.email}</span>
+                    </>
+                  )}
+                </button>
               </div>
-              <Send className="w-3 h-3 text-gray-400 group-hover:text-[#007a7a] group-hover:translate-x-0.5 transition-all" />
-            </a>
+            </div>
 
-            <a
-              href={portfolioData.personal.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-3.5 rounded-xl bg-gray-50 border border-gray-200 hover:border-[#007a7a]/40 hover:bg-white transition-all flex items-center justify-between group"
-            >
-              <div className="flex items-center gap-2.5">
-                <GithubIcon className="w-4 h-4 text-gray-800" />
-                <span className="text-xs font-semibold text-gray-800 group-hover:text-[#007a7a]">
-                  GitHub
-                </span>
+            {/* Right Channels Ledger */}
+            <div className="lg:col-span-5 space-y-6">
+              <div className="divide-y divide-[#F5F2EB]/12 border-t border-b border-[#F5F2EB]/12">
+                <a
+                  href={portfolioData.personal.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="py-4 flex items-center justify-between text-[#E5E0D6] hover:text-[#58C4B0] transition-colors group"
+                >
+                  <span className="flex items-center gap-3 text-sm font-medium">
+                    <LinkedinIcon className="w-4 h-4 text-[#58C4B0]" />
+                    <span>LinkedIn</span>
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 font-mono text-xs text-[#9A958C] group-hover:text-[#58C4B0]">
+                    <span>/in/shubhamchawla10</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </span>
+                </a>
+
+                <a
+                  href={portfolioData.personal.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="py-4 flex items-center justify-between text-[#E5E0D6] hover:text-[#58C4B0] transition-colors group"
+                >
+                  <span className="flex items-center gap-3 text-sm font-medium">
+                    <GithubIcon className="w-4 h-4 text-[#58C4B0]" />
+                    <span>GitHub</span>
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 font-mono text-xs text-[#9A958C] group-hover:text-[#58C4B0]">
+                    <span>@shubhamgoogle</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </span>
+                </a>
+
+                {portfolioData.personal.medium && (
+                  <a
+                    href={portfolioData.personal.medium}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="py-4 flex items-center justify-between text-[#E5E0D6] hover:text-[#58C4B0] transition-colors group"
+                  >
+                    <span className="flex items-center gap-3 text-sm font-medium">
+                      <MediumIcon className="w-4 h-4 text-[#58C4B0]" />
+                      <span>Medium</span>
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 font-mono text-xs text-[#9A958C] group-hover:text-[#58C4B0]">
+                      <span>@shubu_google</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    </span>
+                  </a>
+                )}
               </div>
-              <Send className="w-3 h-3 text-gray-400 group-hover:text-[#007a7a] group-hover:translate-x-0.5 transition-all" />
-            </a>
-          </div>
 
-          {/* Location Footnote */}
-          <div className="pt-2 text-xs text-gray-500 flex items-center justify-center gap-1.5 font-medium">
-            <MapPin className="w-3.5 h-3.5 text-[#007a7a]" />
-            <span>Based in {portfolioData.personal.location}</span>
+              <div className="flex flex-wrap items-center justify-between gap-3 text-xs font-mono text-[#9A958C]">
+                <span className="inline-flex items-center gap-1.5">
+                  <MapPin className="w-3.5 h-3.5 text-[#58C4B0]" />
+                  <span>{portfolioData.personal.location}</span>
+                </span>
+
+                <button
+                  type="button"
+                  onClick={openCommandPalette}
+                  className="inline-flex items-center gap-1.5 text-[#B8B3A9] hover:text-[#F5F2EB] transition-colors cursor-pointer"
+                >
+                  <Search className="w-3 h-3 text-[#58C4B0]" />
+                  <span>Press ⌘K to explore</span>
+                </button>
+              </div>
+            </div>
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

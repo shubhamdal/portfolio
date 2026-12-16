@@ -11,7 +11,7 @@ import SocialSidebars from "@/components/SocialSidebars";
 
 export default function Home() {
   return (
-    <div className="min-h-screen flex flex-col bg-[#f9fafb] text-[#1f2937] relative selection:bg-[#007a7a] selection:text-white">
+    <div className="paper-grain min-h-screen flex flex-col bg-[#F5F2EB] text-[#121314] relative">
       <Navbar />
       <SocialSidebars />
       <main id="main" className="flex-1">

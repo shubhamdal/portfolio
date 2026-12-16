@@ -1,27 +1,29 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f9fafb;
-  --foreground: #111827;
-  --muted: #4b5563;
-  --card-bg: #ffffff;
-  --card-border: #e5e7eb;
-  --marrsgreen: #007a7a;
-  --marrslight: #009688;
-  --marrsdark: #005959;
-  --carrigreen: #05ce91;
+  --bg-paper: #f5f2eb;
+  --bg-elevated: #fcfbf8;
+  --bg-recessed: #ece7dc;
+  --bg-obsidian: #111315;
+  --bg-obsidian-elevated: #191c20;
+  --ink-primary: #121314;
+  --ink-secondary: #4a4742;
+  --ink-muted: #78736a;
+  --accent-emerald: #0f5c52;
+  --accent-emerald-hover: #0a463e;
+  --accent-emerald-soft: #22a089;
+  --accent-copper: #b85d3b;
+  --hairline: rgba(18, 19, 20, 0.1);
+  --hairline-strong: rgba(18, 19, 20, 0.18);
+  --hairline-dark: rgba(245, 242, 235, 0.12);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-  --color-marrsgreen: #007a7a;
-  --color-marrsdark: #005959;
-  --color-marrslight: #009688;
-  --color-carrigreen: #05ce91;
-  --color-bglight: #f9fafb;
+  --color-background: var(--bg-paper);
+  --color-foreground: var(--ink-primary);
+  --font-serif: var(--font-instrument-serif), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 html {
@@ -30,59 +32,138 @@ html {
 }
 
 body {
-  background-color: #f9fafb;
-  color: #1f2937;
-  font-family: var(--font-sans), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg-paper);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
   overflow-x: hidden;
+  text-rendering: optimizeLegibility;
 }
 
-/* Custom clean scrollbar */
+/* Tactile fine paper grain overlay (ultra-subtle atmospheric texture) */
+.paper-grain {
+  position: relative;
+}
+
+.paper-grain::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 180px 180px;
+}
+
+/* Editorial typography helpers */
+.font-display {
+  font-family: var(--font-serif);
+  letter-spacing: -0.025em;
+}
+
+.editorial-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-copper);
+  font-weight: 500;
+}
+
+/* Translucent warm alabaster navbar */
+.atelier-nav {
+  background: rgba(245, 242, 235, 0.96);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+/* Warm stone architectural card surface */
+.atelier-card {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--hairline);
+  box-shadow: 0 1px 2px rgba(18, 19, 20, 0.03), 0 8px 24px -12px rgba(18, 19, 20, 0.06);
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 240ms ease;
+}
+
+.atelier-card:hover {
+  border-color: var(--hairline-strong);
+  box-shadow: 0 2px 6px rgba(18, 19, 20, 0.05), 0 18px 36px -16px rgba(18, 19, 20, 0.12);
+}
+
+/* Deep obsidian contrast stage with warm studio ambient lighting */
+.obsidian-stage {
+  background:
+    radial-gradient(ellipse 70% 55% at 85% 15%, rgba(15, 92, 82, 0.22), transparent 65%),
+    radial-gradient(ellipse 55% 45% at 12% 88%, rgba(184, 93, 59, 0.14), transparent 60%),
+    var(--bg-obsidian);
+  color: #f5f2eb;
+}
+
+/* Subtle editorial link underline animation */
+.editorial-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.editorial-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.editorial-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Smooth scroll-reveal choreography */
+.reveal-base {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 620ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-base.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-base {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Refined scrollbars */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #f1f5f9;
+  background: #ece7dc;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: #c7bfb0;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
-}
-
-/* Glassmorphism navbar in light theme */
-.glass-nav {
-  background: rgba(249, 250, 251, 0.88);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-}
-
-/* Section styling inspired by satnaing.dev */
-.section-heading {
-  position: relative;
-  display: inline-block;
-  font-weight: 700;
-  letter-spacing: -0.025em;
-  color: #111827;
-}
-
-.section-heading::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: -6px;
-  width: 48px;
-  height: 3px;
-  background-color: #007a7a;
-  border-radius: 2px;
-}
-
-.section-heading-centered::after {
-  left: 50%;
-  transform: translateX(-50%);
+  background: #9f9686;
 }
