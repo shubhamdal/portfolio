@@ -1,27 +1,29 @@
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
-import AgentShubhamStage from "@/components/AgentShubhamStage";
+import WhoAmI from "@/components/WhoAmI";
 import FeaturedSystems from "@/components/FeaturedSystems";
-import StorySection from "@/components/StorySection";
+import ExperienceTimeline from "@/components/ExperienceTimeline";
 import ArticlesSection from "@/components/ArticlesSection";
+import SkillsMatrix from "@/components/SkillsMatrix";
 import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
-import FloatingDock from "@/components/FloatingDock";
+import SocialSidebars from "@/components/SocialSidebars";
 
 export default function Home() {
   return (
-    <div className="studio-canvas min-h-screen flex flex-col bg-[#F8F7F4] text-[#0D0D0F] relative">
+    <div className="min-h-screen flex flex-col bg-[#f9fafb] text-[#1f2937] relative selection:bg-[#007a7a] selection:text-white">
       <Navbar />
+      <SocialSidebars />
       <main id="main" className="flex-1">
         <Hero />
-        <AgentShubhamStage />
+        <WhoAmI />
         <FeaturedSystems />
-        <StorySection />
+        <ExperienceTimeline />
         <ArticlesSection />
+        <SkillsMatrix />
         <ContactSection />
       </main>
       <Footer />
-      <FloatingDock />
     </div>
   );
 }

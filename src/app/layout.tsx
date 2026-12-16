@@ -1,48 +1,42 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import CommandPalette from "@/components/CommandPalette";
 
-const bricolage = Bricolage_Grotesque({
-  variable: "--font-bricolage",
+const geistSans = Geist({
+  variable: "--font-geist-sans",
   subsets: ["latin"],
 });
 
-const plusJakartaSans = Plus_Jakarta_Sans({
-  variable: "--font-plus-jakarta",
-  subsets: ["latin"],
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains-mono",
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
   subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
-  title: "Shubham Chawla — AI Systems & AgentShubham",
+  title: "Shubham Chawla | AI & Data Engineer, Google",
   description:
-    "Interactive portfolio of Shubham Chawla — AI & Data Engineer at Google, creator of AgentShubham, open Model Context Protocol servers, and cloud lakehouse architectures.",
+    "Portfolio of Shubham Chawla — AI & Data Engineer at Google. Specializing in Lakehouses, BigQuery, Cloud Spanner Graph, and Model Context Protocol (MCP) ecosystems.",
   keywords: [
     "Shubham Chawla",
-    "AgentShubham",
-    "AI Engineer",
     "Data Engineer",
     "Agentic AI",
+    "LLM Developer",
     "Google",
     "BigQuery",
     "Cloud Spanner",
+    "PySpark",
     "Model Context Protocol",
     "MCP",
     "GraphRAG",
-    "Google ADK",
+    "LangGraph"
   ],
   authors: [{ name: "Shubham Chawla" }],
   openGraph: {
-    title: "Shubham Chawla — AI Systems & AgentShubham",
+    title: "Shubham cChawla | AI & Data Engineer, Google",
     description:
-      "Builds autonomous agents that think and data pipelines that don't blink. AI & Data Engineer at Google.",
+      "Specializing in Big Data lakehouses, distributed streaming, and autonomous multi-agent LLM systems at Google.",
     url: "https://shubhamchawla.dev",
-    siteName: "Shubham Chawla",
+    siteName: "Shubham Chawla Portfolio",
     locale: "en_US",
     type: "website",
   },
@@ -51,7 +45,9 @@ export const metadata: Metadata = {
       { url: "/icon.png", sizes: "192x192", type: "image/png" },
       { url: "/favicon.ico" },
     ],
-    apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
+    apple: [
+      { url: "/apple-icon.png", sizes: "180x180", type: "image/png" },
+    ],
   },
 };
 
@@ -63,11 +59,10 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${bricolage.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[#F8F7F4] text-[#0D0D0F] selection:bg-[#E8491D] selection:text-[#FAFAF9]">
+      <body className="min-h-full flex flex-col bg-[#f9fafb] text-[#1f2937] selection:bg-[#007a7a] selection:text-white">
         {children}
-        <CommandPalette />
       </body>
     </html>
   );
