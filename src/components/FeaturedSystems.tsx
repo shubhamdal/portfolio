@@ -2,7 +2,15 @@
 
 import { useState, useRef, useEffect, useCallback } from "react";
 import { portfolioData, SystemProject } from "@/data/portfolio";
-import { Network, ChevronLeft, ChevronRight } from "lucide-react";
+import {
+  Network,
+  ChevronLeft,
+  ChevronRight,
+  Bot,
+  Sparkles,
+  CheckCircle2,
+  ExternalLink,
+} from "lucide-react";
 import { GithubIcon } from "@/components/Icons";
 import ArchitectureModal from "./ArchitectureModal";
 
@@ -13,6 +21,9 @@ export default function FeaturedSystems() {
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(true);
 
+  const flagshipProject = portfolioData.featuredSystems.find((item) => item.featured);
+  const carouselSystems = portfolioData.featuredSystems.filter((item) => !item.featured);
+
   const categories = [
     { id: "all", label: "All Projects" },
     { id: "agentic-ai", label: "Agentic AI & GraphRAG" },
@@ -22,8 +33,8 @@ export default function FeaturedSystems() {
 
   const filteredSystems =
     activeCategory === "all"
-      ? portfolioData.featuredSystems
-      : portfolioData.featuredSystems.filter((item) => item.category === activeCategory);
+      ? carouselSystems
+      : carouselSystems.filter((item) => item.category === activeCategory);
 
   const updateScrollButtons = useCallback(() => {
     const container = scrollContainerRef.current;
@@ -61,15 +72,151 @@ export default function FeaturedSystems() {
     <section id="projects" className="py-20 border-t border-gray-200/80">
       <div className="max-w-6xl mx-auto px-4 sm:px-8">
         {/* Section Header */}
-        <div className="text-center mb-8">
+        <div className="text-center mb-10">
           <h2 className="section-heading text-2xl sm:text-3xl">Featured Projects</h2>
-          <p className="text-gray-600 text-sm sm:text-base mt-4 max-w-lg mx-auto">
-            A selection of production lakehouses, GraphRAG engines, and open Model Context Protocol tooling.
+          <p className="text-gray-600 text-sm sm:text-base mt-4 max-w-xl mx-auto">
+            Flagship personal AI systems, production lakehouses, GraphRAG engines, and open Model Context Protocol tooling.
           </p>
         </div>
 
+        {/* Flagship Spotlight Card: AgentShubham */}
+        {flagshipProject && (
+          <div className="bg-gradient-to-br from-white via-white to-[#007a7a]/[0.04] rounded-2xl border-2 border-[#007a7a]/30 p-6 sm:p-8 shadow-md relative overflow-hidden mb-12">
+            {/* Subtle top accent bar */}
+            <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#007a7a] via-[#009688] to-[#05ce91]" />
+
+            {/* Header */}
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-gray-100">
+              <div className="flex items-center gap-4">
+                <div className="p-3 rounded-2xl bg-[#007a7a]/10 border border-[#007a7a]/20 text-[#007a7a] shadow-xs flex-shrink-0">
+                  <Bot className="w-7 h-7" />
+                </div>
+                <div>
+                  <div className="flex items-center gap-2.5 flex-wrap">
+                    <h3 className="text-xl sm:text-2xl font-bold text-gray-900">
+                      {flagshipProject.title}
+                    </h3>
+                    <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#007a7a] text-white shadow-2xs">
+                      Personal AI
+                    </span>
+                  </div>
+                  {flagshipProject.subtitle && (
+                    <p className="text-xs sm:text-sm text-[#007a7a] font-medium mt-1">
+                      {flagshipProject.subtitle}
+                    </p>
+                  )}
+                </div>
+              </div>
+
+              <div className="self-start sm:self-center">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#007a7a]/10 text-[#007a7a] border border-[#007a7a]/20">
+                  <span className="w-2 h-2 rounded-full bg-[#05ce91] animate-pulse" />
+                  Flagship • {flagshipProject.status}
+                </span>
+              </div>
+            </div>
+
+            {/* Summary & Key Metrics */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center mt-5">
+              <p className="lg:col-span-7 text-sm sm:text-base text-gray-700 leading-relaxed font-medium">
+                {flagshipProject.summary}
+              </p>
+
+              <div className="lg:col-span-5 grid grid-cols-3 gap-2.5 p-3 rounded-xl bg-gray-50/90 border border-gray-200/80 text-center font-mono">
+                {flagshipProject.metrics.map((m, idx) => (
+                  <div key={idx}>
+                    <div className="text-xs sm:text-sm font-bold text-[#007a7a]">{m.value}</div>
+                    <div className="text-[10px] text-gray-500 mt-0.5 truncate">{m.label}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* State-of-the-Art Capabilities Grid */}
+            <div className="mt-6">
+              <h4 className="text-xs font-semibold uppercase tracking-wider text-[#007a7a] mb-3 flex items-center gap-1.5">
+                <Sparkles className="w-3.5 h-3.5" />
+                What Makes {flagshipProject.title} State of the Art
+              </h4>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                {flagshipProject.highlights.map((highlight, idx) => {
+                  const colonIndex = highlight.indexOf(":");
+                  const hasLead = colonIndex > 0 && colonIndex < 45;
+                  const lead = hasLead ? highlight.slice(0, colonIndex) : null;
+                  const rest = hasLead ? highlight.slice(colonIndex + 1).trim() : highlight;
+
+                  return (
+                    <div
+                      key={idx}
+                      className="flex items-start gap-2.5 p-3.5 rounded-xl bg-white/85 border border-gray-100 text-xs sm:text-sm text-gray-600 leading-relaxed shadow-2xs"
+                    >
+                      <CheckCircle2 className="w-4 h-4 text-[#007a7a] flex-shrink-0 mt-0.5" />
+                      <span>
+                        {lead && (
+                          <strong className="text-gray-900 font-semibold">{lead}: </strong>
+                        )}
+                        {rest}
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Footer: Core Stack & Architecture Blueprint Action */}
+            <div className="mt-6 pt-4 border-t border-gray-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="flex flex-wrap items-center gap-1.5">
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-gray-400 mr-1">
+                  Core Stack:
+                </span>
+                {flagshipProject.stack.map((tech) => (
+                  <span
+                    key={tech}
+                    className="px-2.5 py-1 rounded-md bg-white text-gray-800 text-xs font-mono font-medium border border-gray-200 shadow-2xs"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
+
+              <div className="flex items-center gap-2.5 flex-shrink-0">
+                {flagshipProject.github && (
+                  <a
+                    href={flagshipProject.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="p-2 rounded-lg border border-gray-200 text-gray-500 hover:text-gray-900 hover:border-gray-300 bg-white transition-colors"
+                    aria-label="View AgentShubham source repository"
+                  >
+                    <GithubIcon className="w-4 h-4" />
+                  </a>
+                )}
+                {flagshipProject.link && (
+                  <a
+                    href={flagshipProject.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-gray-200 text-gray-700 hover:border-[#007a7a] hover:text-[#007a7a] bg-white text-xs font-semibold transition-colors"
+                  >
+                    <ExternalLink className="w-3.5 h-3.5" />
+                    <span>Live Demo</span>
+                  </a>
+                )}
+                <button
+                  type="button"
+                  onClick={() => setSelectedProject(flagshipProject)}
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#007a7a] hover:bg-[#005959] text-white text-xs font-semibold shadow-xs transition-colors cursor-pointer"
+                >
+                  <Network className="w-3.5 h-3.5" />
+                  <span>Architecture Blueprint</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+
         {/* Controls Bar: Category Filter Pills & Sliding Row Navigation Buttons */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mb-8">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mb-6">
           {/* Category Filter Pills */}
           <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
             {categories.map((cat) => (

@@ -12,7 +12,10 @@ export default function ArchitectureModal({ project, onClose }: ArchitectureModa
   if (!project) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-xs animate-in fade-in duration-200">
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-xs animate-in fade-in duration-200"
+      onClick={onClose}
+    >
       <div
         className="relative w-full max-w-2xl bg-white border border-gray-200 rounded-xl shadow-2xl overflow-hidden font-sans text-gray-800 flex flex-col max-h-[90vh]"
         onClick={(e) => e.stopPropagation()}
@@ -80,12 +83,22 @@ export default function ArchitectureModal({ project, onClose }: ArchitectureModa
               Technical Highlights
             </h4>
             <ul className="space-y-2">
-              {project.highlights.map((highlight, idx) => (
-                <li key={idx} className="flex items-start gap-2.5 text-xs text-gray-700 leading-relaxed">
-                  <CheckCircle2 className="w-4 h-4 text-[#007a7a] flex-shrink-0 mt-0.5" />
-                  <span>{highlight}</span>
-                </li>
-              ))}
+              {project.highlights.map((highlight, idx) => {
+                const colonIndex = highlight.indexOf(":");
+                const hasLead = colonIndex > 0 && colonIndex < 45;
+                const lead = hasLead ? highlight.slice(0, colonIndex) : null;
+                const rest = hasLead ? highlight.slice(colonIndex + 1).trim() : highlight;
+
+                return (
+                  <li key={idx} className="flex items-start gap-2.5 text-xs text-gray-700 leading-relaxed">
+                    <CheckCircle2 className="w-4 h-4 text-[#007a7a] flex-shrink-0 mt-0.5" />
+                    <span>
+                      {lead && <strong className="text-gray-900 font-semibold">{lead}: </strong>}
+                      {rest}
+                    </span>
+                  </li>
+                );
+              })}
             </ul>
           </div>
 
