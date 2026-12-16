@@ -1,75 +1,125 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
-import { Search, ArrowUpRight } from "lucide-react";
-import { openCommandPalette } from "@/components/CommandPalette";
+import { Menu, X } from "lucide-react";
+import { CricketIcon } from "@/components/Icons";
+import { portfolioData } from "@/data/portfolio";
 
 export default function Navbar() {
-  const [istTime, setIstTime] = useState<string>("");
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  useEffect(() => {
-    const updateClock = () => {
-      try {
-        const formatted = new Intl.DateTimeFormat("en-IN", {
-          timeZone: "Asia/Kolkata",
-          hour: "2-digit",
-          minute: "2-digit",
-          hour12: true,
-        }).format(new Date());
-        setIstTime(formatted.toUpperCase());
-      } catch {
-        setIstTime("IST");
-      }
-    };
-    updateClock();
-    const id = setInterval(updateClock, 30000);
-    return () => clearInterval(id);
-  }, []);
+  const navLinks = [
+    { label: "Who am i?", href: "/#whoami" },
+    { label: "Projects", href: "/#projects" },
+    { label: "Experience", href: "/#experience" },
+    { label: "Articles", href: "/#articles" },
+    { label: "Skills", href: "/#skills" },
+    { label: "Beyond Code", href: "/beyond-code" },
+  ];
 
   return (
-    <header className="w-full border-b border-[#0D0D0F]/10 bg-[#F8F7F4]">
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
-        {/* Left: Crisp Wordmark */}
+    <header className="fixed top-0 left-0 right-0 z-50 glass-nav border-b border-gray-200/80 transition-all duration-300">
+      <div className="max-w-6xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between">
+        {/* Brand Logo */}
         <Link
           href="/"
-          className="inline-flex items-center gap-2 text-sm sm:text-base font-display font-bold tracking-tight text-[#0D0D0F] hover:opacity-75 transition-opacity"
+          className="text-lg font-bold tracking-tight text-gray-900 hover:text-[#007a7a] transition-colors"
         >
-          <span className="w-2.5 h-2.5 rounded-full bg-[#E8491D] inline-block" aria-hidden="true" />
-          <span>SHUBHAM CHAWLA</span>
+          <span>shubhamchawla</span>
+          <span className="text-[#007a7a]">.dev</span>
         </Link>
 
-        {/* Center: Live Hyderabad Presence */}
-        <div className="hidden md:flex items-center gap-2 font-mono text-[11px] text-[#52525B] tracking-wider uppercase">
-          <span>Hyderabad, IN</span>
-          <span className="text-[#0D0D0F]/25">/</span>
-          <span className="text-[#0D0D0F] font-medium">{istTime || "IST"}</span>
-        </div>
+        {/* Desktop Nav Links + Action Button Right-Aligned Together */}
+        <div className="hidden md:flex items-center gap-6 lg:gap-7">
+          <nav className="flex items-center gap-6 lg:gap-7 text-sm font-medium text-gray-600">
+            {navLinks.map((link) => {
+              const isBeyond = link.href === "/beyond-code";
+              return (
+                <Link
+                  key={link.label}
+                  href={link.href}
+                  className={`transition-all relative py-1 flex items-center gap-1.5 group ${
+                    isBeyond
+                      ? "text-[#007a7a] font-semibold hover:text-[#005f5f]"
+                      : "hover:text-[#007a7a]"
+                  }`}
+                >
+                  {isBeyond && (
+                    <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-[#007a7a]/10 text-[#007a7a] border border-[#007a7a]/20 group-hover:bg-[#007a7a] group-hover:text-white group-hover:border-[#007a7a] transition-all duration-300">
+                      <CricketIcon className="w-3.5 h-3.5 group-hover:-rotate-12 group-hover:scale-110 transition-transform duration-300" />
+                    </span>
+                  )}
+                  <span>{link.label}</span>
+                </Link>
+              );
+            })}
+          </nav>
 
-        {/* Right: Quick-Ask & Direct Contact */}
-        <div className="flex items-center gap-2.5">
-          <button
-            type="button"
-            onClick={openCommandPalette}
-            aria-label="Open Quick-Ask command palette"
-            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-[#0D0D0F]/14 hover:border-[#0D0D0F] text-xs font-medium text-[#0D0D0F] transition-colors cursor-pointer"
-          >
-            <Search className="w-3.5 h-3.5 text-[#E8491D]" />
-            <span className="hidden sm:inline">Quick-Ask</span>
-            <kbd className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-[#EFEDE8] text-[#52525B]">
-              ⌘K
-            </kbd>
-          </button>
+          {/* Subtle Vertical Divider */}
+          <span className="h-4 w-px bg-gray-200" aria-hidden="true" />
 
-          <Link
+          {/* Action Button */}
+          <a
             href="/#contact"
-            className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-[#0D0D0F] hover:bg-[#E8491D] text-[#F8F7F4] text-xs font-semibold transition-colors"
+            className="px-4 py-1.5 rounded-md text-xs font-semibold text-[#007a7a] border border-[#007a7a] hover:bg-[#007a7a] hover:text-white transition-all shadow-2xs"
           >
-            <span>Say Hi</span>
-            <ArrowUpRight className="w-3.5 h-3.5" />
-          </Link>
+            Say Hello
+          </a>
         </div>
+
+        {/* Mobile menu toggle */}
+        <button
+          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+          aria-label="Toggle navigation menu"
+          className="md:hidden p-2 text-gray-700 hover:text-[#007a7a] transition-colors cursor-pointer"
+        >
+          {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+        </button>
       </div>
+
+      {/* Mobile menu dropdown */}
+      {mobileMenuOpen && (
+        <div className="md:hidden bg-white/95 border-b border-gray-200 px-6 py-5 space-y-3 shadow-lg">
+          {navLinks.map((link) => {
+            const isBeyond = link.href === "/beyond-code";
+            return (
+              <Link
+                key={link.label}
+                href={link.href}
+                onClick={() => setMobileMenuOpen(false)}
+                className={`flex items-center gap-2 text-sm font-medium py-1.5 transition-colors ${
+                  isBeyond
+                    ? "text-[#007a7a] font-semibold"
+                    : "text-gray-700 hover:text-[#007a7a]"
+                }`}
+              >
+                {isBeyond && (
+                  <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-[#007a7a]/10 text-[#007a7a] border border-[#007a7a]/20">
+                    <CricketIcon className="w-3.5 h-3.5" />
+                  </span>
+                )}
+                <span>{link.label}</span>
+              </Link>
+            );
+          })}
+          <div className="pt-3 border-t border-gray-100 flex items-center justify-between">
+            <a
+              href={`mailto:${portfolioData.personal.email}`}
+              className="text-xs text-[#007a7a] font-medium"
+            >
+              {portfolioData.personal.email}
+            </a>
+            <a
+              href="#contact"
+              onClick={() => setMobileMenuOpen(false)}
+              className="px-3 py-1 rounded text-xs font-medium bg-[#007a7a] text-white"
+            >
+              Contact
+            </a>
+          </div>
+        </div>
+      )}
     </header>
   );
 }
