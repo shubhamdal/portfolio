@@ -2,6 +2,7 @@ export interface SystemProject {
   id: string;
   title: string;
   subtitle?: string;
+  tag?: string;
   category: "agentic-ai" | "data-engineering" | "mcp-tooling";
   featured?: boolean;
   summary: string;
@@ -114,11 +115,51 @@ export const portfolioData = {
 
   featuredSystems: [
     {
+      id: "banking-llm-guardrails",
+      title: "4-Tier Cascading LLM Guardrails for Banking AI",
+      subtitle: "Progressive Safety Funnel, Real-Time Streaming Controls & Closed-Loop Calibration",
+      tag: "Banking AI Safety",
+      category: "agentic-ai",
+      featured: true,
+      status: "Production",
+      summary:
+        "Architected a 4-tier cascading guardrail platform for enterprise banking AI agents—replacing slow single-tier LLM-as-a-judge checks with a progressive funnel across <1ms deterministic filters, Cloud DLP & Model Armor, a fast System-1 router, and selective System-2 Gemini judges.",
+      description:
+        "Designed a production 4-tier cascading guardrail architecture for Tier-1 banking AI agents. By progressively filtering traffic through sub-millisecond deterministic checks, Cloud DLP & Model Armor, a confidence-guarded System-1 probabilistic router, and a circuit-broken System-2 Gemini judge only for borderline escalations, the platform offloads 42–55%+ of traffic before Tier 3—cutting latency by 44–90% and judge costs by 36–44% while matching or outperforming single-tier LLM accuracy.",
+      architectureFlow: [
+        "Tier 0 — Deterministic Layer (<1ms): Unicode/homoglyph normalization, Luhn/IBAN PII checksums, numeric grounding & canary leak guards",
+        "Tier 1 — Managed Safety: Cloud DLP inline PII redaction & Model Armor prompt-injection / adversarial screening",
+        "Tier 2 — System-1 Probabilistic Router: Zero-output-token 3-zone routing (Pass / Escalate / Block) with 4 confidence guards",
+        "Tier 3 — System-2 Gemini Judge: Structured 1-hop JSON verdicts (score, reason, rewrite) strictly for Zone-2 escalations",
+        "Streaming Output Gate: Sentence-boundary chunking, async FIFO in-order release & mid-stream violation cancellation",
+        "Closed-Loop Calibration: BigQuery telemetry + compliance audit queues driving automated rule & threshold updates"
+      ],
+      metrics: [
+        { label: "Latency Cut", value: "44–90%" },
+        { label: "Judge Cost Saved", value: "36–44%" },
+        { label: "Offloaded Pre-T3", value: "42–55%+" }
+      ],
+      stack: [
+        "Gemini",
+        "Cloud DLP",
+        "Model Armor",
+        "BigQuery",
+        "YAML Policies",
+        "Python",
+        "GCP"
+      ],
+      highlights: [
+        "4-Tier Progressive Funnel: Combines <1ms deterministic checks (Luhn/IBAN PII, Unicode & canary leak guards), Cloud DLP & Model Armor, a zero-output-token 3-zone System-1 router, and circuit-broken Gemini judges only for borderline escalations.",
+        "Real-Time Streaming Guardrails: Enforces sentence-boundary chunking with an async FIFO in-order release gate, instant mid-stream cancellation, and safe fallback substitution on violations.",
+        "Modular Banking Policies & Benchmarking: YAML policy suites spanning prompt injection, PII, regulated conduct, financial crime, and groundedness—validated via tier-ablation benchmarks and error-clustering forensics.",
+        "Closed-Loop Calibration: Joins BigQuery telemetry with user feedback signals and compliance audit queues to continuously refine Tier 0 rules, routing thresholds, and prompts behind automated release gates."
+      ]
+    },
+    {
       id: "agent-shubham",
       title: "AgentShubham",
       subtitle: "State-of-the-Art Personal AI Agent & Autonomous Operating System",
       category: "agentic-ai",
-      featured: true,
       status: "Production",
       summary:
         "An autonomous, memory-native personal AI agent engineered to reason, plan, and execute end-to-end across personal knowledge, engineering workflows, finance, and daily operations through a unified multi-agent & MCP runtime.",
@@ -573,7 +614,7 @@ export const portfolioData = {
   terminalCommands: {
     help: "Available commands: whoami, systems, skills, exp, contact, metrics, clear",
     whoami: "Shubham Chawla — Data Engineer & Agentic AI Developer @ Google (Hyderabad). Specialized in Lakehouses, GraphRAG, and MCP tooling.",
-    systems: "Key Systems: 1) AgentShubham (Personal AI Agent)  2) Equity Analyzer (ADK)  3) Database MCP Servers  4) BigQuery CDC Lakehouse  5) Agent Observability",
+    systems: "Key Systems: 1) 4-Tier Banking LLM Guardrails  2) AgentShubham  3) Equity Analyzer (ADK)  4) Database MCP Servers  5) BigQuery CDC Lakehouse",
     skills: "Core: BigQuery, Cloud Spanner, PySpark, LangGraph, Model Context Protocol (MCP), OpenTelemetry, FastAPI, Cloud Run",
     exp: "Google (Present) — Engineering distributed data systems & autonomous agentic workflows.",
     metrics: "Multi-TB+ scalable data pipelines | Production-ready Agentic AI platforms | 100% MCP tool validation | OpenTelemetry full-trace coverage",

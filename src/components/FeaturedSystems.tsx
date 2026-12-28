@@ -6,14 +6,13 @@ import {
   Network,
   ChevronLeft,
   ChevronRight,
-  Bot,
+  ShieldCheck,
   Sparkles,
   CheckCircle2,
   ExternalLink,
 } from "lucide-react";
 import { GithubIcon } from "@/components/Icons";
 import ArchitectureModal from "./ArchitectureModal";
-import AgentShubhamLiveDemo from "./AgentShubhamLiveDemo";
 import { SegmentedControl } from "@/components/affectui/segmented-control";
 
 export default function FeaturedSystems() {
@@ -77,11 +76,11 @@ export default function FeaturedSystems() {
         <div className="text-center mb-10">
           <h2 className="section-heading text-2xl sm:text-3xl">Featured Projects</h2>
           <p className="text-gray-600 text-sm sm:text-base mt-4 max-w-xl mx-auto">
-            Flagship personal AI systems, production lakehouses, GraphRAG engines, and open Model Context Protocol tooling.
+            Enterprise AI guardrails, personal AI agents, production lakehouses, and open Model Context Protocol tooling.
           </p>
         </div>
 
-        {/* Flagship Spotlight Card: AgentShubham */}
+        {/* Flagship Spotlight Card */}
         {flagshipProject && (
           <div className="bg-gradient-to-br from-white via-white to-[#007a7a]/[0.04] rounded-2xl border-2 border-[#007a7a]/30 p-6 sm:p-8 shadow-md relative overflow-hidden mb-12">
             {/* Subtle top accent bar */}
@@ -91,7 +90,7 @@ export default function FeaturedSystems() {
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-gray-100">
               <div className="flex items-center gap-4">
                 <div className="p-3 rounded-2xl bg-[#007a7a]/10 border border-[#007a7a]/20 text-[#007a7a] shadow-xs flex-shrink-0">
-                  <Bot className="w-7 h-7" />
+                  <ShieldCheck className="w-7 h-7" />
                 </div>
                 <div>
                   <div className="flex items-center gap-2.5 flex-wrap">
@@ -99,7 +98,7 @@ export default function FeaturedSystems() {
                       {flagshipProject.title}
                     </h3>
                     <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#007a7a] text-white shadow-2xs">
-                      Personal AI
+                      {flagshipProject.tag || "Enterprise AI"}
                     </span>
                   </div>
                   {flagshipProject.subtitle && (
@@ -134,11 +133,11 @@ export default function FeaturedSystems() {
               </div>
             </div>
 
-            {/* State-of-the-Art Capabilities Grid */}
+            {/* Key Architecture & Impact Grid */}
             <div className="mt-6">
               <h4 className="text-xs font-semibold uppercase tracking-wider text-[#007a7a] mb-3 flex items-center gap-1.5">
                 <Sparkles className="w-3.5 h-3.5" />
-                What Makes {flagshipProject.title} State of the Art
+                Key Architecture &amp; Impact
               </h4>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 {flagshipProject.highlights.map((highlight, idx) => {
@@ -164,9 +163,6 @@ export default function FeaturedSystems() {
                 })}
               </div>
             </div>
-
-            {/* Interactive affectUI Live Preview (ThinkingLoader, ToolCallCard, DecisionInbox, IntegrationBeam) */}
-            <AgentShubhamLiveDemo />
 
             {/* Footer: Core Stack & Architecture Blueprint Action */}
             <div className="mt-6 pt-4 border-t border-gray-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
