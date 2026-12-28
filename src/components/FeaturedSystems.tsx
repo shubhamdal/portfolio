@@ -13,6 +13,8 @@ import {
 } from "lucide-react";
 import { GithubIcon } from "@/components/Icons";
 import ArchitectureModal from "./ArchitectureModal";
+import AgentShubhamLiveDemo from "./AgentShubhamLiveDemo";
+import { SegmentedControl } from "@/components/affectui/segmented-control";
 
 export default function FeaturedSystems() {
   const [activeCategory, setActiveCategory] = useState<string>("all");
@@ -163,6 +165,9 @@ export default function FeaturedSystems() {
               </div>
             </div>
 
+            {/* Interactive affectUI Live Preview (ThinkingLoader, ToolCallCard, DecisionInbox, IntegrationBeam) */}
+            <AgentShubhamLiveDemo />
+
             {/* Footer: Core Stack & Architecture Blueprint Action */}
             <div className="mt-6 pt-4 border-t border-gray-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="flex flex-wrap items-center gap-1.5">
@@ -215,23 +220,23 @@ export default function FeaturedSystems() {
           </div>
         )}
 
-        {/* Controls Bar: Category Filter Pills & Sliding Row Navigation Buttons */}
+        {/* Controls Bar: affectUI SegmentedControl & Sliding Row Navigation Buttons */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mb-6">
-          {/* Category Filter Pills */}
-          <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
-            {categories.map((cat) => (
-              <button
-                key={cat.id}
-                onClick={() => setActiveCategory(cat.id)}
-                className={`px-4 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer ${
-                  activeCategory === cat.id
-                    ? "bg-[#007a7a] text-white shadow-xs"
-                    : "bg-white text-gray-600 border border-gray-200 hover:border-gray-300 hover:text-gray-900"
-                }`}
-              >
-                {cat.label}
-              </button>
-            ))}
+          <div className="w-full sm:w-auto overflow-x-auto">
+            <SegmentedControl
+              size="sm"
+              aria-label="Filter projects by category"
+              value={activeCategory}
+              onChange={setActiveCategory}
+              options={categories.map((cat) => ({
+                value: cat.id,
+                label: cat.label,
+                count:
+                  cat.id === "all"
+                    ? carouselSystems.length
+                    : carouselSystems.filter((item) => item.category === cat.id).length,
+              }))}
+            />
           </div>
 
           {/* Left / Right Slide Controls */}

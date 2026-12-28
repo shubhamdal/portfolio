@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Vendored MIT affectUI components (https://github.com/flohoeller/affectui):
+    "src/components/affectui/**",
   ]),
 ]);
 

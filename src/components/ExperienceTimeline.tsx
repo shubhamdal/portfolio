@@ -4,6 +4,7 @@ import { useState } from "react";
 import { portfolioData } from "@/data/portfolio";
 import { MapPin, Calendar, CheckCircle2, Sparkles, Building2 } from "lucide-react";
 import { GoogleLogo, CarelonLogo, DeloitteLogo, CognizantLogo } from "@/components/Icons";
+import { SegmentedControl } from "@/components/affectui/segmented-control";
 
 export default function ExperienceTimeline() {
   const [selectedPastIndex, setSelectedPastIndex] = useState<number>(0);
@@ -127,55 +128,29 @@ export default function ExperienceTimeline() {
             </span>
           </div>
 
-          {/* Interactive Company Tabs (3 columns side-by-side) */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-5">
-            {pastExperiences.map((exp, idx) => {
-              const isSelected = idx === selectedPastIndex;
-              return (
-                <button
-                  key={exp.company}
-                  type="button"
-                  onClick={() => setSelectedPastIndex(idx)}
-                  className={`flex items-center gap-3.5 p-3.5 rounded-xl border text-left transition-all cursor-pointer ${
-                    isSelected
-                      ? "bg-white border-2 border-[#007a7a] shadow-sm"
-                      : "bg-white/70 border-gray-200 hover:border-gray-300 hover:bg-white opacity-80 hover:opacity-100"
-                  }`}
-                >
-                  <div
-                    className={`p-2 rounded-lg border ${
-                      isSelected
-                        ? "bg-[#007a7a]/10 border-[#007a7a]/20"
-                        : "bg-gray-50 border-gray-100"
-                    }`}
-                  >
-                    {getCompanyLogo(exp.company, "w-5 h-5")}
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-center justify-between gap-1">
-                      <span
-                        className={`text-sm font-bold truncate ${
-                          isSelected ? "text-[#007a7a]" : "text-gray-800"
-                        }`}
-                      >
-                        {exp.company}
-                      </span>
-                      <span className="text-[11px] font-mono text-gray-400 flex-shrink-0">
-                        {exp.period}
-                      </span>
-                    </div>
-                    <p className="text-xs text-gray-500 truncate mt-0.5 font-medium">
-                      {exp.role}
-                    </p>
-                  </div>
-                </button>
-              );
-            })}
+          {/* affectUI Sliding SegmentedControl for Past Roles */}
+          <div className="mb-5">
+            <SegmentedControl
+              fullWidth
+              kind="tabs"
+              aria-label="Previous enterprise experience"
+              value={String(selectedPastIndex)}
+              onChange={(val) => setSelectedPastIndex(Number(val))}
+              options={pastExperiences.map((exp, idx) => ({
+                value: String(idx),
+                label: exp.company,
+                icon: getCompanyLogo(exp.company, "w-4 h-4"),
+                count: exp.period,
+              }))}
+            />
           </div>
 
           {/* Active Past Experience Detail Card */}
           {activePastExp && (
-            <div className="bg-white rounded-2xl border border-gray-200 p-6 sm:p-7 shadow-xs transition-all">
+            <div
+              key={activePastExp.company}
+              className="t-modal bg-white rounded-2xl border border-gray-200 p-6 sm:p-7 shadow-xs"
+            >
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-gray-100">
                 <div>
                   <div className="flex items-center gap-2.5 flex-wrap">
