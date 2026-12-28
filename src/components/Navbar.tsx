@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { CricketIcon } from "@/components/Icons";
+import VisitorCounter from "@/components/VisitorCounter";
 import { portfolioData } from "@/data/portfolio";
 
 export default function Navbar() {
@@ -20,26 +21,26 @@ export default function Navbar() {
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 glass-nav border-b border-gray-200/80 transition-all duration-300">
-      <div className="max-w-6xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between">
+      <div className="max-w-6xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-3">
         {/* Brand Logo */}
         <Link
           href="/"
-          className="text-lg font-bold tracking-tight text-gray-900 hover:text-[#007a7a] transition-colors"
+          className="text-lg font-bold tracking-tight text-gray-900 hover:text-[#007a7a] transition-colors shrink-0"
         >
           <span>shubhamchawla</span>
           <span className="text-[#007a7a]">.dev</span>
         </Link>
 
-        {/* Desktop Nav Links + Action Button Right-Aligned Together */}
-        <div className="hidden md:flex items-center gap-6 lg:gap-7">
-          <nav className="flex items-center gap-6 lg:gap-7 text-sm font-medium text-gray-600">
+        {/* Desktop Nav Links + Action Button + Top-Right Visitor Counter */}
+        <div className="hidden lg:flex items-center gap-4 xl:gap-5">
+          <nav className="flex items-center gap-4 xl:gap-6 text-sm font-medium text-gray-600">
             {navLinks.map((link) => {
               const isBeyond = link.href === "/beyond-code";
               return (
                 <Link
                   key={link.label}
                   href={link.href}
-                  className={`transition-all relative py-1 flex items-center gap-1.5 group ${
+                  className={`transition-all relative py-1 flex items-center gap-1.5 group whitespace-nowrap ${
                     isBeyond
                       ? "text-[#007a7a] font-semibold hover:text-[#005f5f]"
                       : "hover:text-[#007a7a]"
@@ -60,27 +61,33 @@ export default function Navbar() {
           <span className="h-4 w-px bg-gray-200" aria-hidden="true" />
 
           {/* Action Button */}
-          <a
+          <Link
             href="/#contact"
-            className="px-4 py-1.5 rounded-md text-xs font-semibold text-[#007a7a] border border-[#007a7a] hover:bg-[#007a7a] hover:text-white transition-all shadow-2xs"
+            className="px-3.5 py-1.5 rounded-md text-xs font-semibold text-[#007a7a] border border-[#007a7a] hover:bg-[#007a7a] hover:text-white transition-all shadow-2xs whitespace-nowrap"
           >
             Say Hello
-          </a>
+          </Link>
+
+          {/* Live Daily & Total Visitor Counter */}
+          <VisitorCounter />
         </div>
 
-        {/* Mobile menu toggle */}
-        <button
-          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          aria-label="Toggle navigation menu"
-          className="md:hidden p-2 text-gray-700 hover:text-[#007a7a] transition-colors cursor-pointer"
-        >
-          {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-        </button>
+        {/* Mobile / Tablet right controls: Visitor Counter + Menu Toggle */}
+        <div className="flex lg:hidden items-center gap-2">
+          <VisitorCounter />
+          <button
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            aria-label="Toggle navigation menu"
+            className="p-2 text-gray-700 hover:text-[#007a7a] transition-colors cursor-pointer"
+          >
+            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          </button>
+        </div>
       </div>
 
       {/* Mobile menu dropdown */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-white/95 border-b border-gray-200 px-6 py-5 space-y-3 shadow-lg">
+        <div className="lg:hidden bg-white/95 border-b border-gray-200 px-6 py-5 space-y-3 shadow-lg">
           {navLinks.map((link) => {
             const isBeyond = link.href === "/beyond-code";
             return (
