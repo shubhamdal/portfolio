@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import { X, Network, CheckCircle2, Activity } from "lucide-react";
 import { SystemProject } from "@/data/portfolio";
 
@@ -9,15 +10,31 @@ interface ArchitectureModalProps {
 }
 
 export default function ArchitectureModal({ project, onClose }: ArchitectureModalProps) {
+  useEffect(() => {
+    if (!project) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [project, onClose]);
+
   if (!project) return null;
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-xs animate-in fade-in duration-200"
+      className="t-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/45 backdrop-blur-xs"
       onClick={onClose}
+      role="dialog"
+      aria-modal="true"
+      aria-label={`Architecture blueprint for ${project.title}`}
     >
       <div
-        className="relative w-full max-w-2xl bg-white border border-gray-200 rounded-xl shadow-2xl overflow-hidden font-sans text-gray-800 flex flex-col max-h-[90vh]"
+        className="t-modal relative w-full max-w-2xl bg-white border border-gray-200 rounded-xl shadow-2xl overflow-hidden font-sans text-gray-800 flex flex-col max-h-[90vh]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Header */}

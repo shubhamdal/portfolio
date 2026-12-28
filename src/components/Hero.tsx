@@ -164,11 +164,14 @@ export default function Hero() {
       {/* Full Photo Lightbox / Modal */}
       {showImageModal && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-sm animate-in fade-in duration-200"
+          className="t-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-sm"
           onClick={() => setShowImageModal(false)}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Full size portrait photo"
         >
           <div
-            className="relative max-w-lg w-full bg-white rounded-2xl overflow-hidden shadow-2xl border border-gray-100 animate-in zoom-in-95 duration-200 flex flex-col"
+            className="t-modal relative max-w-lg w-full bg-white rounded-2xl overflow-hidden shadow-2xl border border-gray-100 flex flex-col"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Close button */}

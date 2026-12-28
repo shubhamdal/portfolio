@@ -9,6 +9,12 @@ const BOT_PATTERN =
 const KEY_PREFIX = "portfolio:visits";
 const DAILY_SET_TTL_SECONDS = 60 * 60 * 24 * 90; // Keep daily unique sets for 90 days
 
+export interface DailyVisitPoint {
+  date: string;
+  label: string;
+  count: number;
+}
+
 interface LocalVisitorStore {
   total: number;
   dailySets: Record<string, Set<string>>;
@@ -28,19 +34,40 @@ function getLocalStore(): LocalVisitorStore {
   return globalThis.__portfolioVisitorStore;
 }
 
-/** Returns YYYY-MM-DD in IST (Asia/Kolkata) so daily resets match India local time. */
-function getTodayKeyIST(): string {
+function formatDateKeyIST(dateObj: Date): string {
   const parts = new Intl.DateTimeFormat("en-CA", {
     timeZone: "Asia/Kolkata",
     year: "numeric",
     month: "2-digit",
     day: "2-digit",
-  }).formatToParts(new Date());
+  }).formatToParts(dateObj);
 
   const year = parts.find((p) => p.type === "year")?.value ?? "2026";
   const month = parts.find((p) => p.type === "month")?.value ?? "01";
   const day = parts.find((p) => p.type === "day")?.value ?? "01";
   return `${year}-${month}-${day}`;
+}
+
+function formatShortLabelIST(dateObj: Date): string {
+  return new Intl.DateTimeFormat("en-US", {
+    timeZone: "Asia/Kolkata",
+    month: "short",
+    day: "numeric",
+  }).format(dateObj);
+}
+
+/** Returns the last 7 IST days oldest → newest (index 6 is today). */
+function getLast7DaysIST(): Array<{ date: string; label: string }> {
+  const now = Date.now();
+  const days: Array<{ date: string; label: string }> = [];
+  for (let offset = 6; offset >= 0; offset -= 1) {
+    const d = new Date(now - offset * 86_400_000);
+    days.push({
+      date: formatDateKeyIST(d),
+      label: offset === 0 ? "Today" : formatShortLabelIST(d),
+    });
+  }
+  return days;
 }
 
 function getRedisConfig(): { url: string; token: string } | null {
@@ -82,55 +109,75 @@ function buildVisitorFingerprint(request: NextRequest, dayKey: string): string {
   const ip = forwardedFor.split(",")[0]?.trim() || request.headers.get("x-real-ip") || "unknown";
   const userAgent = request.headers.get("user-agent") || "unknown";
 
-  // Prefer anonymous client visitor ID (handles shared corporate NAT/Wi-Fi accurately),
-  // falling back to IP + User-Agent when no client ID is provided.
   const rawIdentity = validClientVid ? `vid:${validClientVid}` : `net:${ip}|${userAgent}`;
   return createHash("sha256").update(`${dayKey}:${rawIdentity}`).digest("hex").slice(0, 24);
 }
 
-async function readCounts(dayKey: string): Promise<{
+async function readCounts(): Promise<{
   today: number;
   total: number;
+  date: string;
+  history: DailyVisitPoint[];
   storage: "redis" | "memory";
 }> {
+  const days = getLast7DaysIST();
+  const todayKey = days[days.length - 1].date;
   const redis = getRedisConfig();
-  const dayRedisKey = `${KEY_PREFIX}:day:${dayKey}`;
   const totalRedisKey = `${KEY_PREFIX}:total`;
 
   if (redis) {
-    const results = await runRedisPipeline(redis, [
-      ["SCARD", dayRedisKey],
+    const commands: Array<Array<string | number>> = [
+      ...days.map((d) => ["SCARD", `${KEY_PREFIX}:day:${d.date}`]),
       ["GET", totalRedisKey],
-    ]);
-    const today = Number(results[0]?.result ?? 0);
-    const total = Number(results[1]?.result ?? 0);
+    ];
+    const results = await runRedisPipeline(redis, commands);
+    const history: DailyVisitPoint[] = days.map((d, idx) => {
+      const count = Number(results[idx]?.result ?? 0);
+      return {
+        date: d.date,
+        label: d.label,
+        count: Number.isFinite(count) ? count : 0,
+      };
+    });
+    const today = history[history.length - 1]?.count ?? 0;
+    const rawTotal = Number(results[days.length]?.result ?? 0);
     return {
-      today: Number.isFinite(today) ? today : 0,
-      total: Number.isFinite(total) ? Math.max(total, today) : today,
+      today,
+      total: Number.isFinite(rawTotal) ? Math.max(rawTotal, today) : today,
+      date: todayKey,
+      history,
       storage: "redis",
     };
   }
 
   const store = getLocalStore();
-  const today = store.dailySets[dayKey]?.size ?? 0;
+  const history: DailyVisitPoint[] = days.map((d) => ({
+    date: d.date,
+    label: d.label,
+    count: store.dailySets[d.date]?.size ?? 0,
+  }));
+  const today = history[history.length - 1]?.count ?? 0;
   return {
     today,
     total: Math.max(store.total, today),
+    date: todayKey,
+    history,
     storage: "memory",
   };
 }
 
-async function recordVisit(
-  dayKey: string,
-  fingerprint: string
-): Promise<{
+async function recordVisit(fingerprint: string): Promise<{
   today: number;
   total: number;
+  date: string;
+  history: DailyVisitPoint[];
   counted: boolean;
   storage: "redis" | "memory";
 }> {
+  const days = getLast7DaysIST();
+  const todayKey = days[days.length - 1].date;
   const redis = getRedisConfig();
-  const dayRedisKey = `${KEY_PREFIX}:day:${dayKey}`;
+  const dayRedisKey = `${KEY_PREFIX}:day:${todayKey}`;
   const totalRedisKey = `${KEY_PREFIX}:total`;
 
   if (redis) {
@@ -140,86 +187,81 @@ async function recordVisit(
     ]);
 
     const added = Number(addResults[0]?.result ?? 0) === 1;
-
     if (added) {
-      const incrResults = await runRedisPipeline(redis, [
-        ["INCR", totalRedisKey],
-        ["SCARD", dayRedisKey],
-      ]);
-      const total = Number(incrResults[0]?.result ?? 1);
-      const today = Number(incrResults[1]?.result ?? 1);
-      return {
-        today: Number.isFinite(today) ? today : 1,
-        total: Number.isFinite(total) ? Math.max(total, today) : today,
-        counted: true,
-        storage: "redis",
-      };
+      await runRedisPipeline(redis, [["INCR", totalRedisKey]]);
     }
 
-    const current = await readCounts(dayKey);
-    return { ...current, counted: false };
+    const latest = await readCounts();
+    return { ...latest, counted: added };
   }
 
   const store = getLocalStore();
-  if (!store.dailySets[dayKey]) {
-    store.dailySets[dayKey] = new Set<string>();
+  if (!store.dailySets[todayKey]) {
+    store.dailySets[todayKey] = new Set<string>();
   }
 
-  const isNewToday = !store.dailySets[dayKey].has(fingerprint);
+  const isNewToday = !store.dailySets[todayKey].has(fingerprint);
   if (isNewToday) {
-    store.dailySets[dayKey].add(fingerprint);
+    store.dailySets[todayKey].add(fingerprint);
     store.total += 1;
   }
 
-  const today = store.dailySets[dayKey].size;
-  return {
-    today,
-    total: Math.max(store.total, today),
-    counted: isNewToday,
-    storage: "memory",
-  };
+  const latest = await readCounts();
+  return { ...latest, counted: isNewToday };
 }
 
 export async function GET() {
-  const dayKey = getTodayKeyIST();
   try {
-    const data = await readCounts(dayKey);
-    return NextResponse.json(
-      { ...data, date: dayKey },
-      { headers: { "Cache-Control": "no-store, max-age=0" } }
-    );
+    const data = await readCounts();
+    return NextResponse.json(data, {
+      headers: { "Cache-Control": "no-store, max-age=0" },
+    });
   } catch (error) {
     console.error("Failed to read visitor counts:", error);
+    const days = getLast7DaysIST();
     return NextResponse.json(
-      { today: 0, total: 0, date: dayKey, storage: "error" },
+      {
+        today: 0,
+        total: 0,
+        date: days[days.length - 1].date,
+        history: days.map((d) => ({ ...d, count: 0 })),
+        storage: "error",
+      },
       { status: 500, headers: { "Cache-Control": "no-store, max-age=0" } }
     );
   }
 }
 
 export async function POST(request: NextRequest) {
-  const dayKey = getTodayKeyIST();
   const userAgent = request.headers.get("user-agent") || "";
+  const days = getLast7DaysIST();
+  const todayKey = days[days.length - 1].date;
 
   try {
     if (BOT_PATTERN.test(userAgent)) {
-      const current = await readCounts(dayKey);
+      const current = await readCounts();
       return NextResponse.json(
-        { ...current, counted: false, date: dayKey },
+        { ...current, counted: false },
         { headers: { "Cache-Control": "no-store, max-age=0" } }
       );
     }
 
-    const fingerprint = buildVisitorFingerprint(request, dayKey);
-    const result = await recordVisit(dayKey, fingerprint);
-    return NextResponse.json(
-      { ...result, date: dayKey },
-      { headers: { "Cache-Control": "no-store, max-age=0" } }
-    );
+    const fingerprint = buildVisitorFingerprint(request, todayKey);
+    const result = await recordVisit(fingerprint);
+    return NextResponse.json(result, {
+      headers: { "Cache-Control": "no-store, max-age=0" },
+    });
   } catch (error) {
     console.error("Failed to record visit:", error);
     return NextResponse.json(
-      { today: 0, total: 0, counted: false, date: dayKey, storage: "error" },
+      {
+        today: 0,
+        total: 0,
+        date: todayKey,
+        history: days.map((d) => ({ ...d, count: 0 })),
+        counted: false,
+        storage: "error",
+      },
       { status: 500, headers: { "Cache-Control": "no-store, max-age=0" } }
     );
   }

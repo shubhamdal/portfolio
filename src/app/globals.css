@@ -86,3 +86,80 @@ body {
   left: 50%;
   transform: translateX(-50%);
 }
+
+/* affectUI semantic tokens tuned to Shubham's #007a7a / #05ce91 light theme */
+:root {
+  --aui-surface: #ffffff;
+  --aui-subtle: #f3f4f6;
+  --aui-border: #e5e7eb;
+  --aui-ink: #111827;
+  --aui-muted: #6b7280;
+  --aui-placeholder: #9ca3af;
+  --aui-accent: #007a7a;
+  --aui-success: #007a7a;
+  --aui-focus: rgba(0, 122, 122, 0.55);
+  --aui-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* transitions.dev motion tokens */
+  --t-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-modal-open: 240ms;
+  --t-popover-open: 190ms;
+}
+
+/* transitions.dev — Modal open/close & backdrop */
+@keyframes t-backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes t-modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* transitions.dev — Origin-aware menu/popover dropdown */
+@keyframes t-popover-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.t-backdrop {
+  animation: t-backdrop-in 200ms var(--t-ease-out) both;
+}
+
+.t-modal {
+  transform-origin: center;
+  animation: t-modal-in var(--t-modal-open) var(--t-ease-out) both;
+  will-change: transform, opacity;
+}
+
+.t-popover {
+  transform-origin: top right;
+  animation: t-popover-in var(--t-popover-open) var(--t-ease-out) both;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .t-backdrop,
+  .t-modal,
+  .t-popover {
+    animation: none !important;
+  }
+}
+
