@@ -5,13 +5,14 @@ import { ArrowLeft, ExternalLink, Activity, Trophy, Crown, Camera, MapPin, Compa
 import { StravaIcon, CricketIcon, ChessComIcon, GooglePhotosIcon } from "@/components/Icons";
 import { portfolioData } from "@/data/portfolio";
 import Footer from "@/components/Footer";
+import VisitorCounter from "@/components/VisitorCounter";
 
 export default function BeyondCodePage() {
   return (
     <div className="min-h-screen flex flex-col bg-[#f9fafb] text-[#1f2937] selection:bg-[#007a7a] selection:text-white">
       {/* Top Simple Sticky Bar */}
       <header className="sticky top-0 z-50 glass-nav border-b border-gray-200/80">
-        <div className="max-w-5xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between">
+        <div className="max-w-5xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-3">
           <Link
             href="/"
             className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-gray-600 hover:text-[#007a7a] transition-colors"
@@ -20,13 +21,16 @@ export default function BeyondCodePage() {
             <span>Back to Engineering Portfolio</span>
           </Link>
 
-          <Link
-            href="/"
-            className="text-base font-bold tracking-tight text-gray-900 hover:text-[#007a7a] transition-colors"
-          >
-            <span>shubhamchawla</span>
-            <span className="text-[#007a7a]">.dev</span>
-          </Link>
+          <div className="flex items-center gap-3">
+            <Link
+              href="/"
+              className="hidden sm:inline text-base font-bold tracking-tight text-gray-900 hover:text-[#007a7a] transition-colors"
+            >
+              <span>shubhamchawla</span>
+              <span className="text-[#007a7a]">.dev</span>
+            </Link>
+            <VisitorCounter />
+          </div>
         </div>
       </header>
 
